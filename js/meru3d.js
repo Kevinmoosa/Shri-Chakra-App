@@ -59,7 +59,13 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
   controls.target.set(0, .1, 0); camera.position.set(0, 2.3, 2.1).multiplyScalar(host.clientWidth < host.clientHeight * 1.1 ? 1.25 : 1);
   controls.addEventListener('start', () => { controls.autoRotate = false; fly = null; });
 
-  const parts = parse(await fetchBin(new URL('../assets/meru.bin', import.meta.url), onProgress));
+  // binary mesh; hosts that cannot serve .bin get the same bytes as base64 text
+  const buf = await fetchBin(new URL('../assets/meru.bin', import.meta.url), onProgress).catch(async () => {
+    const s = atob(new TextDecoder().decode(await fetchBin(new URL('../assets/meru.b64.txt', import.meta.url), onProgress)).trim());
+    const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u.buffer;
+  });
+  const parts = parse(buf);
   const root = new THREE.Group(); root.scale.setScalar(.01); scene.add(root);
   const meshes = parts.map(({ g, lo, S }, k) => {
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: GOLD, metalness: .9, roughness: .3, emissive: 0xff7a00, emissiveIntensity: 0 }));
