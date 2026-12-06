@@ -7,8 +7,17 @@ Seats follow the placement diagrams in the source book: a plan view with East at
 North on the right, numbered anticlockwise from East. The model's trikona apex points to −y, so
 East is −y and North is +x, and a page point (px, py) lies in model direction (px − cx, cy − py).
 Each seat snaps to the model's own geometry: the recessed centre of each small triangle
-(āvaraṇas 4–7), the middle of each lotus petal (2–3), the single line of the bhūpura (1),
-the corners of the trikona (8) and the top of the bindu (9).
+(āvaraṇas 4–7), the middle of each lotus petal (2–3), the bhūpura (1), the corners of the
+trikona (8) and the top of the bindu (9).
+
+The bhūpura. The book draws all three groups of āvaraṇa 1 on one line of the square, as they are
+at Devipuram (p. 5). At each gate a mātṛkā stands on one side, and a siddhi and a mudrā share a
+point on the other, one drawn just inside the other (p. 22). This Meru's square has three levels,
+1.4 mm apart in plan: the top at 5.2 mm and two steps at 3.5 and 1.8 mm, which run round the whole
+square and step in at the gates. So each group goes round its own level, in the order they are
+recited, from the lowest: siddhis on the lowest step, mātṛkās on the middle one, mudrās on the top.
+Every devī keeps the point the book gives her, and where two share a point they stand one above the
+other. Her place along a side is kept between the gate and the corner, as it is in the book.
 """
 import json, sys
 import numpy as np
@@ -18,7 +27,9 @@ SQUARE = {  # āvaraṇa 1, p. 22; the square's edges lie at x 478 / 1166 and y 
     'siddhi': [(900, 842), (519, 616), (745, 233), (1126, 456), (545, 880), (478, 253), (1100, 194), (1166, 821), (967, 881), (677, 194)],
     'matrka': [(743, 880), (478, 456), (906, 194), (1166, 616), (478, 880), (478, 194), (1166, 194), (1166, 881)],
     'mudra': [(900, 881), (478, 616), (743, 194), (1166, 456), (478, 821), (545, 194), (1166, 253), (1100, 881), (1033, 881), (611, 194)]}
-LINE_R, INSET = 94.5, 3.0   # the bhūpura line (mm); a devī drawn just inside a partner sits that much further in
+GATE_U = .223   # the edges of the gates in the book's square, as a fraction of its half-side
+LEVEL = {'siddhi': (1.8, 99.2), 'matrka': (3.5, 97.8), 'mudra': (5.2, 96.4)}   # height (mm) and half-side along the middle of each level
+GATE = 17.9     # a devī beside a gate stands 0.8 mm from its wall, which lies 17.1 mm from the middle of the side on every level
 RING = {  # āvaraṇas 2–7 (pp. 55, 73, 83, 101, 114, 126)
     2: [(719, 864), (848, 840), (959, 767), (1027, 659), (1055, 528), (1028, 402), (954, 288), (847, 216),
         (719, 192), (592, 219), (485, 292), (408, 401), (384, 526), (407, 657), (479, 761), (589, 836)],
@@ -80,13 +91,18 @@ def main(stl, path):
         print(f'āvaraṇa {k}: {n} seats, page-to-model angle error max {err.max():.0f}°')
         seats[(k, '')] = out
 
-    for g, pts in SQUARE.items():  # Devipuram seats all three groups along one line of the square
-        out = []
+    def along(u, half):  # the book's place along a side → mm on the model, kept between the gate and the corner
+        a = abs(u)
+        return np.sign(u) * (a / GATE_U * GATE if a <= GATE_U else GATE + (a - GATE_U) / (1 - GATE_U) * (half - GATE))
+
+    for g, pts in SQUARE.items():  # each group goes round its own level of the square
+        h, r = LEVEL[g]; out = []
         for px, py in pts:
             u, v = (px - 822) / 344, (py - 537.5) / 343.5
-            r = LINE_R - (INSET if max(abs(u), abs(v)) < .97 else 0)
-            x, y = (u * LINE_R, -np.sign(v) * r) if abs(v) >= abs(u) else (np.sign(u) * r, -v * LINE_R)
-            out.append((x, y, ztop(x, y) or 5.2))
+            x, y = (along(u, r), -np.sign(v) * r) if abs(v) >= abs(u) else (np.sign(u) * r, -along(v, r))
+            z = ztop(x, y)
+            assert z is not None and abs(z - h) < .05, (g, px, py, x, y, z)   # she stands on her level
+            out.append((x, y, z))
         seats[(1, g)] = np.array(out)
 
     top = P[(P[:, 2] > 57.95) & (P[:, 2] < 58.05) & (np.hypot(P[:, 0], P[:, 1]) > 5)]

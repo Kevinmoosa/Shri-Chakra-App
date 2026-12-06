@@ -54,7 +54,9 @@ const diagHTML = (d) => pic(tile(d.form, d.form.g, 300, 300));
 const avFig = (k) => `<figure class="bookfig"><img src="assets/av/${k}.webp" alt="The book’s diagram of āvaraṇa ${k}: the Devī’s ${AV[k - 1].body.toLowerCase()} within the ${AV[k - 1].desc.toLowerCase()}, with the mūrti of each of its devīs" loading="lazy">
   <figcaption>The ${AV[k - 1].name} Cakra as the book draws it, p. ${AV[k - 1].pages[0] + 1}</figcaption></figure>`;
 
-// her page, laid out as the book lays it out
+// her page, laid out as the book lays it out. STEP: the level of this Meru's square each group of āvaraṇa 1 goes round
+// (tools/place_devis.py); the book draws them on one line, and at each gate a siddhi and a mudrā share a point.
+const STEP = { siddhi: 'lowest', matrka: 'middle', mudra: 'top' };
 function pageHTML(d) {
   const a = AV[d.av - 1], g = byAv(d.av, d.grp), k = g.indexOf(d) + 1;
   const gen = [['Colour', d.color && `<i class="sw" style="background:${swatch(d.color)}"></i>${esc(d.color)}`], ['Heads', d.heads], ['Hands', d.hands],
@@ -65,7 +67,7 @@ function pageHTML(d) {
     <h3>General details</h3><dl class="facts">${gen.map(([x, v]) => `<dt>${x}</dt><dd>${v}</dd>`).join('')}</dl>
     ${rows ? `<h3>Attributes held</h3><table class="att"><thead><tr><th>Right hands</th><th>Left hands</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
     <h3>Mantra</h3>${verse(d.mantra, 'mantra')}
-    <h3>Placement</h3><div class="place">${diagHTML(d)}<p>${g.length > 1 ? `<b>${k}</b> of the ${g.length} ${d.grp ? GRP[d.grp].toLowerCase() : 'devīs'}` : 'Alone'} in the ${a.name} Cakra — ${a.desc.toLowerCase()}, the Devī’s ${a.body.toLowerCase()}. The diagram is the book’s, East at the bottom.</p></div>
+    <h3>Placement</h3><div class="place">${diagHTML(d)}<p>${g.length > 1 ? `<b>${k}</b> of the ${g.length} ${d.grp ? GRP[d.grp].toLowerCase() : 'devīs'}` : 'Alone'} in the ${a.name} Cakra — ${a.desc.toLowerCase()}, the Devī’s ${a.body.toLowerCase()}. The diagram is the book’s, East at the bottom.${d.av === 1 ? ` On this Meru she stands on the ${STEP[d.grp]} of the square’s three levels.` : ''}</p></div>
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}`;
 }
 
@@ -103,7 +105,7 @@ const introHTML = () => `<p class="kick">Śrī Meru · 9 āvaraṇas · ${DEVIS.
 function avHTML(a) {
   const n = byAv(a.n).length;
   return `<p class="kick">Āvaraṇa ${a.n} of 9 · the Devī’s ${a.body.toLowerCase()}</p><h2 class="nm">${nm(a.name + ' cakra')}</h2><p class="en">${a.en}</p>
-    ${avFig(a.n)}${stationHTML(a)}<div class="row"><button class="pri" data-from="${a.n}">Recite from here</button><button data-arc="${a.n}">Offer to each devī</button></div>
+    ${avFig(a.n)}${stationHTML(a)}${a.n === 1 ? '<p class="note">On this Meru the square has three levels, and each group goes round its own: the siddhis on the lowest step, the mātṛkās on the middle one and the mudrās on the top, each at the point the book’s diagram gives her. Beside each gate, where the book draws a siddhi and a mudrā at one point, they stand one above the other.</p>' : ''}<div class="row"><button class="pri" data-from="${a.n}">Recite from here</button><button data-arc="${a.n}">Offer to each devī</button></div>
     <h3>${n === 1 ? 'Who dwells here' : n + ' devīs'}</h3>${devList(a.n)}`;
 }
 // a tap on the Meru finds the devī seated nearest to it

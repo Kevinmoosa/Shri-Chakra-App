@@ -33,9 +33,9 @@
 "mantra": "aṁ āṁ sauḥ aṇimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.2143,
-0.052,
-0.915
+0.1829,
+0.018,
+0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -89,9 +89,9 @@
 "mantra": "aṁ āṁ sauḥ laghimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.915,
-0.052,
-0.216
+-0.992,
+0.018,
+0.1848
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -137,9 +137,9 @@
 "mantra": "aṁ āṁ sauḥ mahimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.2115,
-0.052,
--0.915
+-0.1799,
+0.018,
+-0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -193,9 +193,9 @@
 "mantra": "aṁ āṁ sauḥ īśitvasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.915,
-0.052,
--0.2242
+0.992,
+0.018,
+-0.1939
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -249,9 +249,9 @@
 "mantra": "aṁ āṁ sauḥ vaśitvasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.7609,
-0.052,
-0.945
+-0.7882,
+0.018,
+0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -305,9 +305,9 @@
 "mantra": "aṁ āṁ sauḥ prākāmyasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
-0.052,
--0.7827
+-0.992,
+0.018,
+-0.8123
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -357,9 +357,9 @@
 "mantra": "aṁ āṁ sauḥ bhuktisiddhī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.7637,
-0.052,
--0.945
+0.7913,
+0.018,
+-0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -413,9 +413,9 @@
 "mantra": "aṁ āṁ sauḥ icchāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
-0.052,
-0.7799
+0.992,
+0.018,
+0.8092
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -469,9 +469,9 @@
 "mantra": "aṁ āṁ sauḥ prāptisiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.3983,
-0.052,
-0.945
+0.3867,
+0.018,
+0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -525,9 +525,9 @@
 "mantra": "aṁ āṁ sauḥ sarvakāmasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.3983,
-0.052,
--0.945
+-0.3867,
+0.018,
+-0.992
 ],
 "form": {
 "src": "assets/forms/1-siddhi.webp",
@@ -589,9 +589,9 @@
 "mantra": "aṁ āṁ sauḥ brāhmī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.217,
-0.052,
-0.945
+-0.1858,
+0.035,
+0.978
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -669,9 +669,9 @@
 "mantra": "aṁ āṁ sauḥ māheśvarī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
-0.052,
--0.2242
+-0.978,
+0.035,
+-0.1937
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -757,9 +757,9 @@
 "mantra": "aṁ āṁ sauḥ kaumārī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.2308,
-0.052,
--0.945
+0.2008,
+0.035,
+-0.978
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -821,9 +821,9 @@
 "mantra": "aṁ āṁ sauḥ vaiṣṇavī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
-0.052,
-0.216
+0.978,
+0.035,
+0.1847
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -885,9 +885,9 @@
 "mantra": "aṁ āṁ sauḥ vārāhī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
-0.052,
-0.9422
+-0.978,
+0.035,
+0.975
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -949,9 +949,9 @@
 "mantra": "aṁ āṁ sauḥ māhendrī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
-0.052,
--0.945
+-0.978,
+0.035,
+-0.978
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -1029,9 +1029,9 @@
 "mantra": "aṁ āṁ sauḥ cāmuṇḍā mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
-0.052,
--0.945
+0.978,
+0.035,
+-0.978
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -1141,9 +1141,9 @@
 "mantra": "aṁ āṁ sauḥ mahālakṣmī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
-0.052,
-0.945
+0.978,
+0.035,
+0.978
 ],
 "form": {
 "src": "assets/forms/1-matrka.webp",
@@ -1180,9 +1180,9 @@
 "mantra": "aṁ āṁ sauḥ · drāṁ sarvasaṅkṣobhiṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.2143,
+0.1828,
 0.052,
-0.945
+0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1219,9 +1219,9 @@
 "mantra": "aṁ āṁ sauḥ · drīṁ sarvavidrāviṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
+-0.964,
 0.052,
-0.216
+0.1846
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1258,9 +1258,9 @@
 "mantra": "aṁ āṁ sauḥ · klīṁ sarvākarṣiṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.217,
+-0.1857,
 0.052,
--0.945
+-0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1297,9 +1297,9 @@
 "mantra": "aṁ āṁ sauḥ · blūṁ sarvavaśaṅkarī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
+0.964,
 0.052,
--0.2242
+-0.1934
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1336,9 +1336,9 @@
 "mantra": "aṁ āṁ sauḥ · saḥ sarvonmādinī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.945,
+-0.964,
 0.052,
-0.7799
+0.7875
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1375,9 +1375,9 @@
 "mantra": "aṁ āṁ sauḥ · kroṁ sarvamāhāṅkuśā mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.7609,
+-0.7672,
 0.052,
--0.945
+-0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1414,9 +1414,9 @@
 "mantra": "aṁ āṁ sauḥ · hskhphreṁ sarvakhecarī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.945,
+0.964,
 0.052,
--0.7827
+-0.7905
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1453,9 +1453,9 @@
 "mantra": "aṁ āṁ sauḥ · hsauṁ sarvabīja mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.7637,
+0.7702,
 0.052,
-0.945
+0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1492,9 +1492,9 @@
 "mantra": "aṁ āṁ sauḥ · aiṁ sarvayoni mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
-0.5796,
+0.5734,
 0.052,
-0.945
+0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",
@@ -1531,9 +1531,9 @@
 "mantra": "aṁ āṁ sauḥ · hsraiṁ hsklrīṁ hsrauḥ sarvatrikhaṇḍā mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
 "note": null,
 "pos": [
--0.5796,
+-0.5734,
 0.052,
--0.945
+-0.964
 ],
 "form": {
 "src": "assets/forms/1-mudra.webp",

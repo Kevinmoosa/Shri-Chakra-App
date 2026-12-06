@@ -98,9 +98,11 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
   function mark(p, label, dv) {
     pin.visible = !!p; tag.hidden = !p;
     if (!p) return;
-    pin.position.set(p[0], p[1] + .016, p[2]); tag.textContent = label; tag.dataset.dv = dv;
-    const r = Math.hypot(p[0], p[2]);   // look at her from outside, closer and steeper toward the centre
-    flyTo(pin.position.clone(), r > .02 ? Math.atan2(p[0], p[2]) : azNow(), 70 - 20 * Math.min(1, r), Math.min(1.8, .42 + 1.2 * r));
+    pin.position.set(p[0], p[1], p[2]); pin.userData.y = p[1]; tag.textContent = label; tag.dataset.dv = dv;
+    // look at her from outside, closer and steeper toward the centre; on the bhūpura come close and low, so that its
+    // three levels show and it is clear which one she stands on
+    const r = Math.hypot(p[0], p[2]), edge = r > .9;
+    flyTo(pin.position.clone(), r > .02 ? Math.atan2(p[0], p[2]) : azNow(), edge ? 22 : 70 - 20 * Math.min(1, r), edge ? .38 : Math.min(1.8, .42 + 1.2 * r));
   }
 
   // tap (not drag) picks a region
@@ -137,7 +139,9 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
     if (sel != null) meshes[sel].material.emissiveIntensity = .26 + .16 * Math.sin(now / 320);
     controls.update();
     if (pin.visible) {
-      pin.scale.setScalar(camera.position.distanceTo(pin.position) * .013 * (1 + .2 * Math.sin(now / 250)));
+      const rad = camera.position.distanceTo(pin.position) * .013;
+      pin.position.y = pin.userData.y + rad;   // resting on her seat (the pulse below does not move it)
+      pin.scale.setScalar(rad * (1 + .2 * Math.sin(now / 250)));
       v.copy(pin.position).project(camera);
       tag.style.transform = `translate(${(v.x + 1) * W / 2}px,${(1 - v.y) * H / 2}px) translate(-50%,calc(-100% - 14px))`;
     }
