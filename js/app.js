@@ -1,4 +1,4 @@
-import { AV, CIRCLES, GRP, KH, OPEN, NITYA, TITHI, MV, PRESETS, PUJA, TEACH } from './content.js';
+import { AV, CIRCLES, GRP, GURU, KH, OPEN, NITYA, TITHI, MV, PRESETS, PUJA, TEACH } from './content.js';
 import { deva } from './deva.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -56,7 +56,11 @@ const avFig = (k) => `<figure class="bookfig"><img src="assets/av/${k}.webp" alt
 
 // her page, laid out as the book lays it out. STEP: the level of this Meru's square each group of āvaraṇa 1 goes round
 // (tools/place_devis.py); the book draws them on one line, and at each gate a siddhi and a mudrā share a point.
-const STEP = { siddhi: 'lowest', matrka: 'middle', mudra: 'top' };
+const STEP = { siddhi: 'lowest', matrka: 'middle', mudra: 'top' }, WALL = { siddhi: 'first', matrka: 'second', mudra: 'third' };
+// Guruji's practical worship of an aṣṭa mātṛkā: what she is worshipped for, her abhiṣeka mantra, how to offer it
+const matrHTML = (n) => { const [w, m] = GURU.m[n], mt = `oṁ aiṁ hrīṁ śrīṁ aṁ āṁ sauḥ ${m} namaḥ`;
+  return `<h3>Guruji’s practical worship</h3><blockquote><p>${w}</p><cite>Guruji · <a href="${GURU.matr}" target="_blank" rel="noopener">Aṣṭa Mātṛkās in the Śrīcakra and Their Practical Worship</a></cite></blockquote>
+    ${verse(mt, 'mantra')}<p class="muted">“${GURU.matrDo}”</p><div class="row"><button data-chant="${mt}">Chant it 108 times</button></div>`; };
 function pageHTML(d) {
   const a = AV[d.av - 1], g = byAv(d.av, d.grp), k = g.indexOf(d) + 1;
   const gen = [['Colour', d.color && `<i class="sw" style="background:${swatch(d.color)}"></i>${esc(d.color)}`], ['Heads', d.heads], ['Hands', d.hands],
@@ -67,14 +71,16 @@ function pageHTML(d) {
     <h3>General details</h3><dl class="facts">${gen.map(([x, v]) => `<dt>${x}</dt><dd>${v}</dd>`).join('')}</dl>
     ${rows ? `<h3>Attributes held</h3><table class="att"><thead><tr><th>Right hands</th><th>Left hands</th></tr></thead><tbody>${rows}</tbody></table>` : ''}
     <h3>Mantra</h3>${verse(d.mantra, 'mantra')}
-    <h3>Placement</h3><div class="place">${diagHTML(d)}<p>${g.length > 1 ? `<b>${k}</b> of the ${g.length} ${d.grp ? GRP[d.grp].toLowerCase() : 'devīs'}` : 'Alone'} in the ${a.name} Cakra — ${a.desc.toLowerCase()}, the Devī’s ${a.body.toLowerCase()}. The diagram is the book’s, East at the bottom.${d.av === 1 ? ` On this Meru she stands on the ${STEP[d.grp]} of the square’s three levels.` : ''}</p></div>
+    ${GURU.m[d.name] ? matrHTML(d.name) : ''}
+    <h3>Placement</h3><div class="place">${diagHTML(d)}<p>${g.length > 1 ? `<b>${k}</b> of the ${g.length} ${d.grp ? GRP[d.grp].toLowerCase() : 'devīs'}` : 'Alone'} in the ${a.name} Cakra — ${a.desc.toLowerCase()}, the Devī’s ${a.body.toLowerCase()}. The diagram is the book’s, East at the bottom.${d.av === 1 ? ` Guruji places the ${GRP[d.grp].toLowerCase()} in the ${WALL[d.grp]} wall of the bhūpura; on this Meru she stands on its ${STEP[d.grp]} level.` : ''}</p></div>
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}`;
 }
 
 // an āvaraṇa, as the book's table gives it
 function stationHTML(a) {
   const r = (k, v, en) => `<dt>${k}</dt><dd>${v}${en ? ` <span class="muted">[${en}]</span>` : ''}</dd>`;
-  return `<dl class="facts">${r('Description', a.desc, a.descEn)}${r('Yoginīs', a.yog, a.yogEn)}${r('Cakreśvarī', a.cak)}${r('Siddhi devī', a.sid, a.sidEn)}
+  const g = GURU.av[a.n - 1];   // Guruji's meaning of the āvaraṇa
+  return `${g ? `<blockquote><p>${g}</p><cite>Guruji · <a href="${GURU.nava}" target="_blank" rel="noopener">Meaning and symbolism of the nava āvaraṇa</a></cite></blockquote>` : ''}<dl class="facts">${r('Description', a.desc, a.descEn)}${r('Yoginīs', a.yog, a.yogEn)}${r('Cakreśvarī', a.cak)}${r('Siddhi devī', a.sid, a.sidEn)}
     ${r('Mantra', nmi(a.mantra))}${r('Mudrā', `${a.mudra} <span class="muted">[${a.mudraEn}]</span> · ${nmi(a.mb)}`)}${r('Devī’s body', `<b>${a.body}</b>`)}</dl>
     ${a.temple.map((t) => `<p class="note">${t}</p>`).join('')}`;
 }
@@ -105,7 +111,7 @@ const introHTML = () => `<p class="kick">Śrī Meru · 9 āvaraṇas · ${DEVIS.
 function avHTML(a) {
   const n = byAv(a.n).length;
   return `<p class="kick">Āvaraṇa ${a.n} of 9 · the Devī’s ${a.body.toLowerCase()}</p><h2 class="nm">${nm(a.name + ' cakra')}</h2><p class="en">${a.en}</p>
-    ${avFig(a.n)}${stationHTML(a)}${a.n === 1 ? '<p class="note">On this Meru the square has three levels, and each group goes round its own: the siddhis on the lowest step, the mātṛkās on the middle one and the mudrās on the top, each at the point the book’s diagram gives her. Beside each gate, where the book draws a siddhi and a mudrā at one point, they stand one above the other.</p>' : ''}<div class="row"><button class="pri" data-from="${a.n}">Recite from here</button><button data-arc="${a.n}">Offer to each devī</button></div>
+    ${avFig(a.n)}${stationHTML(a)}${a.n === 1 ? '<p class="note">Guruji gives the bhūpura three walls: the siddhis in the first, the mātṛkās in the second, the mudrās in the third. On this Meru the walls are the square’s three levels: the siddhis go round the lowest step, the mātṛkās the middle one and the mudrās the top, each at the point the book’s diagram gives her. Beside each gate, where the book draws a siddhi and a mudrā at one point, they stand one above the other.</p>' : ''}<div class="row"><button class="pri" data-from="${a.n}">Recite from here</button><button data-arc="${a.n}">Offer to each devī</button></div>
     <h3>${n === 1 ? 'Who dwells here' : n + ' devīs'}</h3>${devList(a.n)}`;
 }
 // a tap on the Meru finds the devī seated nearest to it

@@ -17,6 +17,11 @@ the Śrī Meru Nilayam at Devipuram built under Guruji, Śrī Amṛtānanda Nāt
 Guruji's instruction on how to practise (each name's portion of the Śrīcakra springing up, with all five senses) is from the book's introduction;
 one sentence, on training before the sculptures at Devipuram, is from his post at devipuram.org/khadgamala. In the reader, each name's
 placement diagram springs up in the corner as she is reached.
+From the Amritananda Natha Saraswati blog (amritananda-natha-saraswati.blogspot.com/p/khad.html and the posts it links), quoted
+word for word in `GURU` (js/content.js): Guruji's meaning of each āvaraṇa, shown with its station; his practical worship of the
+aṣṭa mātṛkās on their pages; and the second dhyāna verse. Guruji there puts the siddhis in the bhūpura's first wall, the mātṛkās
+in the second and the mudrās in the third, as the three levels of this Meru seat them, and his directions for the mātṛkās
+agree with the book's diagram.
 
 ## Run it
 

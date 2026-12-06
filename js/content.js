@@ -43,6 +43,39 @@ export const AV = [
     temple: ['At the summit, within the dome, is the granite mūrti of Śrī Śrī Śrī Sahasrākṣī Rājarājeśvarī.'] },
 ];
 
+// Guruji's teachings as posted on the Amritananda Natha Saraswati blog (the page of the stotra the user found:
+// amritananda-natha-saraswati.blogspot.com/p/khad.html), quoted word for word, cut with "…": av, the meaning of each
+// āvaraṇa ("Meaning and symbolism of Nava Avarana of Shri Cakra"); m, his practical worship of the aṣṭa mātṛkās —
+// what each is worshipped for, and the abhiṣeka mantra's name and epithet ("Aṣṭa Mātṛkās in the Śrīcakra and
+// Their Practical Worship"). His directions for the mātṛkās agree with the book's diagram.
+const BLOG = 'https://amritananda-natha-saraswati.blogspot.com/';
+export const GURU = {
+  nava: BLOG + '2016/04/meaning-and-symbolism-of-nava-avarana.html', page: BLOG + 'p/khad.html',
+  matr: BLOG + '2016/04/abhishekam-to-ashta-matrikas-in-sri.html',
+  av: [
+    'The Bhupura is the earth level, where srishti is completely manifested and separateness is felt. Our five senses enable us to interact with the world, leading to pleasant as well as unpleasant experiences that agitate our mind. These diverse agitations are represented by the matrika shaktis who inhabit the second wall of the Bhupura. The mudra shaktis who help us to overcome these disturbing influences are represented within the third wall of the Bhupura. The attainments (siddhis) that we attain by controlling the disturbing influences are represented within the first wall of the Bhupura.',
+    'We sometimes resonate with the cosmic cycles; at other times, we remain tone-deaf to it. … The lunar clock is divided into sixteen digits or phases of the moon. These phases are represented by the sixteen petaled lotus.',
+    'The cosmic wealth of our experience is called the ananga devatas, which are eight in number. They take the form of wealth; the wealth of experience, of God, of the cosmos.',
+    'The fourteen-cornered figure represents the 14 phases of evolution, corresponding to which there are 14 powers (Goddesses). … Looking at all the 14 worlds … coming out of the mother’s womb creates this taste of wonder and awe.',
+    'The outer set of ten triangles … represents the five sensory and five motor organs of an individual through which our mind can be disturbed. In order to attain the yogic state, the mind has to be decoupled from these disturbing sensory inputs.',
+    'The process of exploding the Cosmos – through space-time interaction – results in the cosmos expressing itself in terms of the five elements … This set of five elements and their properties constitute the set of inner ten triangles of the Sri Chakra. … Protecting the good and disciplining the evil and helping the needy is the function of the Sarvarakshakara Chakra.',
+    'Once space and time have come into existence, they start interacting with the result of creating matter … It is represented by the eight triangles of the ashtakona. Each triangle is a yoni. The Cosmos becomes an individual through the yoni of birth, while an individual becomes the Cosmos through the yoni of death.',
+    'The triangle represents the creation of the space-time interval. … Expansion of Bindu into the triangle is the projection of cosmic awareness into separateness by a wave-like phenomenon called ‘Maya.’ … The triangle is the yoni, the gate through which everyone comes into being.',
+    'Creation of individuality from the state of a cosmic being by providing a space-time interval is the function of Shakti while dissolution of individuality back to cosmic being by the removal of the interval is the function of Shiva. At the Bindu the creator and the creation is in a combined state. … At the Bindu Siva and Shakti are co-creators having equal potency and equal powers which is Shiva-Shakti identity.',
+  ],
+  m: {
+    'Brāhmī': ['Brahmā’s Ātmā Śakti — Sarasvatī, who symbolizes creativity in all forms, music, and knowledge. … for education, learning, and creativity, worship of Brāhmī is recommended.', 'brāhmī mātre kāmasaṁjīvanīyai'],
+    'Māheśvarī': ['The Goddess of Śiva, who represents Mahat Tattva. … for those who aspire greatness through any means, through business or enterprise in various forms … propitiating Māheśvarī is recommended.', 'māheśvarī mātre krodhanāśinyai'],
+    'Kaumārī': ['The Ātmā Śakti of Kumāra, Skanda … He is Ṣaṇmukha, the Kuṇḍalinī Śakti itself. … worship of Kaumārī is recommended for couples who want to get santāna or progeny.', 'kaumārī mātre lobhanāśinyai'],
+    'Vaiṣṇavī': ['The Śakti of Viṣṇu, whose nature is Māyā. … For improvement in the quality of relationship and establishment of harmony, propitiating Vaiṣṇavī would be very useful.', 'vaiṣṇavī mātre mohanāśinyai'],
+    'Vārāhī': ['The commandant of armed forces of Lalitā Devī. … the positive use of Vārāhī is to treat the various diseases and internal enemies like kāma, krodha, lobha, moha, mada, and mātsarya … It can be done for the sake of others also by chanting saṅkalpa with their names.', 'vārāhī mātre madanāśinyai'],
+    'Māhendrī': ['Indra’s Ātmā Śakti. … all our desires regarding the well-being of crops, controlling the floods, natural calamities, anything related to rain and water and fertilization of the earth is best handled by worshipping Indra’s Ātmā Śakti — Māhendrī.', 'māhendrī mātre mātsaryanāśinyai'],
+    'Cāmuṇḍā': ['Propitiating this war Goddess Cāmuṇḍā, who is a form of Caṇḍī, absolutely controls all evils done to you and eliminates that evil.', 'cāmuṇḍā mātre pāpanāśinyai'],
+    'Mahālakṣmī': ['The wealth of Śrīmannārāyaṇa. … she represents the infinite wealth of the Lord and removes poverty of all kinds. … She not only gives material benefits, but also gives the right frame of mind to take you to the oceanic, infinite antaryāmin consciousness of the Lord.', 'mahālakṣmī mātre aiśvaryakīrtyai'],
+  },
+  matrDo: 'The simplest form of worship can be using pañcāmṛta and putting a spoon of pañcāmṛta on these spots with each of these mantras. If you want a particular result, you can make a corresponding saṅkalpa and worship that Goddess by chanting the mantra 108 times.',
+};
+
 export const CIRCLES = { name: 'Trivṛtta — the three circles', en: 'Between the bhūpura and the sixteen petals',
   text: 'The Meru’s three circles lie between the square of the bhūpura and the sixteen petals. The book places no devīs on them.' };
 
@@ -51,7 +84,12 @@ export const GRP = { siddhi: 'Siddhis', matrka: 'Mātṛkās', mudra: 'Mudrās' 
 export const DHYANA = `āraktābhāṁ trinetrām aruṇimavasanāṁ ratnatāṭaṅkaramyāṁ
 hastāmbhojaiḥ sapāśāṅkuśamadanadhanuḥ sāyakair visphurantīm |
 āpīnottuṅgavakṣoruhakalaśaluṭhattārahārojjvalāṅgīṁ
-dhyāyed ambhoruhasthām aruṇimavasanām īśvarīm īśvarāṇām ||`;
+dhyāyed ambhoruhasthām aruṇimavasanām īśvarīm īśvarāṇām ||
+
+hrīṅkārāsanagarbhitānalaśikhāṁ sauḥ klīṅkalāṁ bibhratīṁ
+sauvarṇāmbaradhāriṇīṁ varasudhādhautāṁ trinetrojjvalām |
+vande pustakapāśam aṅkuśadharāṁ sragbhūṣitām ujjvalāṁ
+tvāṁ gaurīṁ tripurāṁ parātparakalāṁ śrīcakrasañcāriṇīm ||`;
 
 export const PANCA = `laṁ pṛthivyātmikāyai gandhaṁ samarpayāmi
 haṁ ākāśātmikāyai puṣpaṁ samarpayāmi
@@ -92,7 +130,7 @@ export const KH = [
   { t: 'Āvaraṇa 6', av: 6, items: P('sarvajñe, sarvaśakte, sarvaiśvaryapradāyini, sarvajñānamayi, sarvavyādhivināśini, sarvādhārasvarūpe, sarvapāpahare, sarvānandamayi, sarvarakṣāsvarūpiṇi, sarvepsitaphalaprade'), close: 'sarvarakṣākara cakrasvāmini, nigarbhayogini' },
   { t: 'Āvaraṇa 7', av: 7, items: P('vaśini, kāmeśvari, modini, vimale, aruṇe, jayini, sarveśvari, kauḷini'), close: 'sarvarogahara cakrasvāmini, rahasyayogini' },
   { t: 'The four weapons', drawn: true, sa: 'āyudha devatāḥ', d: 'The book’s diagram of this āvaraṇa sets the Devī’s four weapons around the triangle — bāṇa, cāpa, pāśa and aṅkuśa. The stotra names each as a goddess.', av: 8, items: P('bāṇini = She of the arrows (bāṇa), cāpini = She of the bow (cāpa), pāśini = She of the noose (pāśa), aṅkuśini = She of the goad (aṅkuśa)') },
-  { t: 'Āvaraṇa 8', av: 8, items: P('mahākāmeśvari, mahāvajreśvari, mahābhagamālini, mahāśrīsundari = The great beautiful one — traditional stotra only: not in the book'), close: 'sarvasiddhiprada cakrasvāmini, atirahasyayogini' },
+  { t: 'Āvaraṇa 8', av: 8, items: P('mahākāmeśvari, mahāvajreśvari, mahābhagamālini, mahāśrīsundari = The great beautiful one — traditional stotra only: not in the book; the stotra on the blog of Guruji’s teachings leaves her out too'), close: 'sarvasiddhiprada cakrasvāmini, atirahasyayogini' },
   { t: 'Āvaraṇa 9 · Bindu', av: 9, items: P('śrī śrī mahābhaṭṭārike'), close: 'sarvānandamaya cakrasvāmini, parāpararahasyayogini' },
   { t: 'The nine Cakreśvarīs', sa: 'cakreśvaryaḥ', d: 'The nine queens of the enclosures, saluted in one sweep from the outer square to the bindu: Tripurā, Tripureśī, Tripurasundarī and the rest, ending in Mahātripurasundarī.', climb: true, items: P('tripure = Tripurā — 1st enclosure, tripureśi = Tripureśī — 2nd, tripurasundari = Tripurasundarī — 3rd, tripuravāsini = Tripuravāsinī — 4th, tripurāśrīḥ = Tripurāśrī — 5th, tripuramālini = Tripuramālinī — 6th, tripurāsiddhe = Tripurāsiddhā — 7th, tripurāmbe = Tripurāmbā — 8th, mahātripurasundari = Mahātripurasundarī — the bindu') },
   { t: 'Mahā-mahā', sa: 'mahāmahā', d: 'The closing praises: the Devī as the great-great sovereign, queen, power and bliss, empress of the whole city of the Śrī Cakra. Then the garland closes: namaste, namaste, namaste, namaḥ.', at: 9, items: P('mahāmaheśvari = Great-great sovereign, mahāmahārājñi = Great-great queen, mahāmahāśakte = Great-great power, mahāmahāgupte = Great-great hidden one, mahāmahājñapte = Great-great knower, mahāmahānande = Great-great bliss, mahāmahāskandhe = Great-great support, mahāmahāśaye = Great-great heart, mahāmahā śrīcakranagara sāmrājñi = Empress of the city of the Śrī Cakra'), close: 'namaste namaste namaste namaḥ' },
