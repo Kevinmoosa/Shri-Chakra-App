@@ -28,7 +28,8 @@ function route() {
 }
 
 /* ---------- Meru ---------- */
-let meru = null, meruP = null, cur = null;
+let meru = null, meruP = null, cur = null, meruErr = false;
+const stage = $('#stage'), stageHome = stage.parentNode;   // the reader borrows the stage while reciting
 function initMeru() {
   if (meruP) return meruP;
   meruP = import('./meru3d.js')
@@ -39,8 +40,8 @@ function initMeru() {
         $('#loadtxt').textContent = `Bringing the Meru… ${(got / 1048576).toFixed(1)}${total ? ' of ' + (total / 1048576).toFixed(1) : ''} MB`;
       },
     }))
-    .then((m) => { meru = m; $('#load').hidden = true; if (cur != null) m.select(cur); })
-    .catch((e) => { $('#load').innerHTML = `<span>The 3D Meru could not start here (${esc(e.message)}). Everything else works — use the arrows below to travel inward.</span>`; });
+    .then((m) => { meru = m; $('#load').hidden = true; if (R?.meru) follow(); else if (cur != null) m.select(cur); })
+    .catch((e) => { meruErr = true; stageHome.prepend(stage); $('#load').innerHTML = `<span>The 3D Meru could not start here (${esc(e.message)}). Everything else works — use the arrows below to travel inward.</span>`; });
   return meruP;
 }
 const introHTML = () => `<p class="kick">Śrī Meru · 9 enclosures · ${DEVIS.length} devīs</p><h2>Walk into the Śrī Cakra</h2>
@@ -61,6 +62,7 @@ function avHTML(a) {
 }
 // a tap on the Meru finds the devī seated nearest to it (seats from tools/place_devis.py)
 function pickAt(k, p) {
+  if (R) return;   // while reciting, the Meru only follows
   showAv(k);
   let best = null, bd = Infinity;
   for (const d of byAv(k + 1)) { const e = Math.hypot(d.pos[0] - p.x, d.pos[1] - p.y, d.pos[2] - p.z); if (e < bd) { bd = e; best = d; } }
@@ -104,7 +106,8 @@ function openDevi(i) {
 let R = null;
 const PACE = [0, 4000, 2500, 1500], PACE_T = ['off', 'slow', 'steady', 'quick'];
 function reader(items, onDone) {
-  R = { items, i: 0, onDone, p: 0, t: null };
+  R = { items, i: 0, onDone, p: 0, t: null, meru: !meruErr };
+  if (R.meru) { $('#rmeru').append(stage); initMeru(); }
   $('#reader').hidden = false; document.body.classList.add('lock'); rdraw(); $('#rtap').focus();
 }
 function rdraw() {
@@ -112,11 +115,24 @@ function rdraw() {
   $('#rh').textContent = it.h; $('#rbig').textContent = it.big; $('#rsub').textContent = it.sub || '';
   $('#rprog').style.width = ((R.i + 1) / R.items.length * 100) + '%'; $('#rpos').textContent = `${R.i + 1} / ${R.items.length}`;
   $('#rauto').textContent = 'Auto: ' + PACE_T[R.p];
+  follow();
+}
+// the Meru follows the recitation: each devī's seat, or the enclosure being sung
+function follow() {
+  if (!meru || !R?.meru || R.f === R.i) return;
+  R.f = R.i; const it = R.items[R.i];
+  if (it.dv != null) { const d = DEVIS[it.dv]; meru.select(d.av - 1, false); spot(d); }
+  else meru.select(it.at ? it.at - 1 : null);
 }
 function rclose(done) {
   if (!R) return;
-  clearInterval(R.t); const f = done && R.onDone; R = null;
-  $('#reader').hidden = true; document.body.classList.remove('lock'); f?.();
+  clearInterval(R.t); const f = done ? R.onDone : null; R = null;
+  $('#reader').hidden = true; document.body.classList.remove('lock');
+  if (stage.parentNode !== stageHome) {
+    stageHome.prepend(stage);
+    if (cur != null) showAv(cur); else meru?.select(null);
+  }
+  f?.();
 }
 function rnext() { if (!R) return; if (R.i < R.items.length - 1) { R.i++; rdraw(); } else rclose(true); }
 $('#rtap').onclick = rnext;
@@ -128,11 +144,12 @@ function khItems() {
   const out = [];
   KH.forEach((s) => {
     const ds = s.av ? byAv(s.av, s.grp) : []; let j = 0;
-    s.items.forEach((it) => {
+    s.items.forEach((it, ii) => {
       const d = typeof it === 'string' ? ds[j++] : null;
-      out.push({ h: s.t, big: typeof it === 'string' ? it : it[0], sub: d ? `${d.name} — ${d.quote || 'the bindu'}` : it[1] });
+      out.push({ h: s.t, big: typeof it === 'string' ? it : it[0], sub: d ? `${d.name} — ${d.quote || 'the bindu'}` : it[1],
+        dv: d?.i, at: s.climb ? Math.min(ii + 1, 9) : s.at || s.av });
     });
-    if (s.close) out.push({ h: s.t, big: s.close, sub: 'Salutation to the Cakreśvarī and yoginīs of this enclosure' });
+    if (s.close) out.push({ h: s.t, big: s.close, sub: 'Salutation to the Cakreśvarī and yoginīs of this enclosure', at: s.at || s.av });
   });
   return out;
 }
@@ -148,9 +165,9 @@ function arcItems(only) {
   AV.forEach((a) => {
     if (only && a.n !== only) return;
     const h = `Āvaraṇa ${a.n} · ${a.name}`;
-    out.push({ h, big: a.bija, sub: `Enter the ${a.name} Cakra — ${a.shape.toLowerCase()}. Offer a petal or kuṅkuma at each name.` });
-    byAv(a.n).forEach((d) => out.push({ h, big: d.name, sub: d.mantra }));
-    out.push({ h, big: a.cak, sub: `Cakreśvarī of this enclosure, with her ${a.yog.toLowerCase()} yoginīs. Show the ${a.mudra} mudrā.` });
+    out.push({ h, big: a.bija, sub: `Enter the ${a.name} Cakra — ${a.shape.toLowerCase()}. Offer a petal or kuṅkuma at each name.`, at: a.n });
+    byAv(a.n).forEach((d) => out.push({ h, big: d.name, sub: d.mantra, dv: d.i }));
+    out.push({ h, big: a.cak, sub: `Cakreśvarī of this enclosure, with her ${a.yog.toLowerCase()} yoginīs. Show the ${a.mudra} mudrā.`, at: a.n });
   });
   return out;
 }

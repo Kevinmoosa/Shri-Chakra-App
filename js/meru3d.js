@@ -74,18 +74,19 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
   });
 
   let sel = null, fly = null;
+  // flights orbit the Meru: target, azimuth, elevation and distance are eased separately
   const flyTo = (t, az, el, d) => {
-    const e = el * Math.PI / 180;
-    fly = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt: t,
-      tp: t.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d * (camera.aspect < 1 ? 1.25 : 1))) };
+    const o = camera.position.clone().sub(controls.target), d0 = o.length(), a0 = Math.atan2(o.x, o.z);
+    fly = { t0: performance.now(), ft: controls.target.clone(), tt: t, a0, da: (az - a0 + 3 * Math.PI) % (2 * Math.PI) - Math.PI,
+      e0: Math.asin(o.y / d0), e1: el * Math.PI / 180, d0, d1: d * (camera.aspect < 1 ? 1.25 : 1) };
     controls.autoRotate = false;
   };
   const azNow = () => Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
   function select(k, move = true) {
     sel = k; mark(null);
     meshes.forEach((m, i) => { const on = k == null || i === k; m.material.color.copy(k == null ? GOLD : on ? HOT : DIM); m.material.envMapIntensity = k == null ? 1 : on ? 1.25 : .3; m.material.emissiveIntensity = 0; });
-    if (k == null || !move) return;
-    const [ty, d, el] = VIEW[k];
+    if (!move) return;
+    const [ty, d, el] = k == null ? [.1, 2.9, 45] : VIEW[k];   // null: the whole Meru
     flyTo(new THREE.Vector3(0, ty, 0), azNow(), el, d);
   }
 
@@ -128,8 +129,9 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
   renderer.setAnimationLoop((now) => {
     if (!host.offsetParent) return;                       // view hidden: skip work
     if (fly) {
-      const p = Math.min(1, (now - fly.t0) / 900), q = ease(p);
-      controls.target.lerpVectors(fly.ft, fly.tt, q); camera.position.lerpVectors(fly.fp, fly.tp, q);
+      const p = Math.min(1, (now - fly.t0) / 900), q = ease(p), t = controls.target.lerpVectors(fly.ft, fly.tt, q);
+      const a = fly.a0 + fly.da * q, e = fly.e0 + (fly.e1 - fly.e0) * q, d = fly.d0 + (fly.d1 - fly.d0) * q;
+      camera.position.set(t.x + Math.sin(a) * Math.cos(e) * d, t.y + Math.sin(e) * d, t.z + Math.cos(a) * Math.cos(e) * d);
       if (p === 1) fly = null;
     }
     if (sel != null) meshes[sel].material.emissiveIntensity = .26 + .16 * Math.sin(now / 320);

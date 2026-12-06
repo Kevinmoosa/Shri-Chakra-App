@@ -83,8 +83,9 @@ ul.hold{list-style:none;padding:0;margin:0;display:grid;gap:4px}ul.hold li{displ
 .opening{margin:12px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px}.opening summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
 .verse{white-space:pre-line;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;line-height:1.5}
 /* reader */
-.reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto 1fr auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 10px) max(4vw,16px) calc(14px + var(--bot))}
+.reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto auto 1fr auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 10px) max(4vw,16px) calc(14px + var(--bot))}
 .rtop{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}.rtop button{width:44px;padding:0;font-size:22px}
+.rmeru{margin:0 calc(-1 * max(4vw,16px))}.rmeru .stage{position:relative;top:auto;height:min(40vh,420px);margin-top:6px}.rmeru .hint{display:none}.rmeru .tag{pointer-events:none}.rmeru .tag::after{content:none}
 .rtap{border:0;background:none;border-radius:20px;display:grid;align-content:center;gap:18px;text-align:center;padding:10px}
 #rbig{font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(34px,9vw,64px);line-height:1.1;overflow-wrap:anywhere}
 #rsub{color:var(--mute);font-size:18px;max-width:34em;margin:auto;line-height:1.45}
@@ -198,6 +199,7 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 
 <div id="reader" class="reader" hidden>
   <div class="rtop"><span id="rh"></span><button data-rclose aria-label="Close">×</button></div>
+  <div id="rmeru" class="rmeru"></div>
   <button id="rtap" class="rtap" aria-label="Next"><span id="rbig"></span><span id="rsub"></span></button>
   <div class="rbar"><i id="rprog"></i></div>
   <div class="row" style="justify-content:space-between;margin:6px 0 0"><button id="rback">Back</button><span id="rpos" class="muted"></span><button id="rauto">Auto: off</button></div>

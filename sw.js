@@ -1,5 +1,5 @@
 // Offline cache: serve from cache, refresh in the background (stale-while-revalidate).
-const V = 'sricakra-v2';
+const V = 'sricakra-v3';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'js/app.js', 'js/content.js', 'js/meru3d.js', 'data/devis.json', 'assets/meru.bin',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 const CDN = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
