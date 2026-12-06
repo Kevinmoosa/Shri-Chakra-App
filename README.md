@@ -1,16 +1,18 @@
 # Śrī Cakra
 
-A phone app for the Śrī Devī Khaḍgamālā and Śrī Cakra worship. The Khaḍgamālā is the home: one tap begins it, and as
-each name is sung her form appears — the book's drawing and the photograph of her mūrti — while a real 3D Śrī Meru shows
-where she sits.
+A phone app for the Śrī Devī Khaḍgamālā and Śrī Cakra worship. The Khaḍgamālā is the home, recited as the book presents
+it: an ascent through the Devī's body. Each āvaraṇa is a part of her body — feet, thighs, then the mūlādhāra,
+svādhiṣṭhāna, maṇipūra, anāhata, viśuddhi and ājñā cakras, up to the sahasrāra — and the garland ends in the bindu,
+which the book draws as an empty circle. As each name is sung, her form appears (the book's drawing and the photograph of her
+mūrti) with her seat on that part of the body; a real 3D Śrī Meru can follow along.
 
-- **Khaḍgamālā**: the full stotra in Devanagari, IAST or both. *Recite* goes one name at a time with each devī's form, by tap or at an automatic pace, and continues where you left off. *Learn slowly* takes one part at a time: each enclosure is introduced, every devī shows her place, colour, seat, what she holds and her mantra, and the names you have met are remembered. Recitations are counted.
+- **Khaḍgamālā**: the names of the nine āvaraṇas, from her feet to the bindu and beyond, in Devanagari, IAST or both. *Recite* goes one name at a time, by tap or at an automatic pace, and continues where you left off. *Learn slowly* opens each āvaraṇa with the book's diagram and table, and gives every devī her page as the book does: general details (colour, heads, hands, seat, cover, whether her mūrti receives abhiṣeka), the attributes in her right and left hands, her mantra and her placement diagram. Each āvaraṇa can be learned on its own, and the names you have met are remembered. The stotra's traditional opening and closing, which the book does not cover, are added only when *Full stotra* is on. Completed ascents are counted.
 - **Meru**: the 3D model from `Sri_Chakra_Meru_Optimal_200mm.stl`. Drag, pinch, tap a petal, triangle or line to find the devī seated there, or walk inward from the bhūpura to the bindu.
 - **Pūjā**: a simple 14-step Śrī Cakra pūjā with mantras, including a Navāvaraṇa arcana that steps through all 98 devīs.
 - **Japa**: a 108-bead mālā counter with target and timer modes, a bell, vibration, saved sessions and a 7-day history.
-- **Learn**: today's Nityā (computed from the moon's phase), the Daśa Mahāvidyā, the sixteen Nityās, a search across all devīs, and Guruji's teaching.
+- **Learn**: Guruji's words from the book and a search across all devīs; then, marked as beyond the book, today's Nityā (computed from the moon's phase), the Daśa Mahāvidyā and the sixteen Nityās.
 
-Devī iconography, placements and mantras follow *Khaḍgamālā Devīs of Devipuram* (Tripura Tallikā, 2026), which documents
+The āvaraṇa tables, the Devī's body, devī iconography, placements and mantras follow *Khaḍgamālā Devīs of Devipuram* (Tripura Tallikā, 2026), which documents
 the Śrī Meru Nilayam at Devipuram built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī.
 
 ## Run it
@@ -35,11 +37,12 @@ To put it on a phone, host the folder on any static host (for example GitHub Pag
 | `js/deva.js` | IAST → Devanagari transliteration |
 | `data/devis.json` | The 98 devīs of the Devipuram Meru, extracted from the book |
 | `assets/meru.bin` | The compact mesh, tagged by āvaraṇa |
-| `assets/forms/` | Each devī's form: drawings and mūrti photographs, one WebP sprite per group |
+| `assets/forms/` | Each devī's drawing, mūrti photograph and placement diagram, one WebP sprite per group; `body.webp`, the Devī's body part by part |
+| `assets/av/` | Each āvaraṇa's diagram from its table page, with every devī's mūrti around that part of the body |
 | `tools/convert_stl.py` | STL → `meru.bin` plus app icons (numpy; matplotlib for icons) |
-| `tools/parse_devis.py` | Book PDF → `devis.json` (needs poppler's `pdftotext`) |
+| `tools/parse_devis.py` | Book PDF → `devis.json`: name, quote, general details (with the abhiṣeka mūrti field), attributes, description, mantra (needs poppler's `pdftotext`) |
 | `tools/place_devis.py` | Seats each devī on the model (adds `pos` to `devis.json`) from the book's placement diagrams |
-| `tools/extract_forms.py` | Book PDF → `assets/forms/` sprites (adds `form` to `devis.json`; needs poppler, numpy, scipy, Pillow) |
+| `tools/extract_forms.py` | Book PDF → `assets/forms/` and `assets/av/` (adds `form` to `devis.json`; needs poppler, numpy, scipy, Pillow) |
 
 ```sh
 python3 tools/convert_stl.py Sri_Chakra_Meru_Optimal_200mm.stl assets/meru.bin icons

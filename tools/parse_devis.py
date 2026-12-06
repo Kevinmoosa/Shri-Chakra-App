@@ -9,6 +9,14 @@ def page(p):
     t = subprocess.run(['pdftotext','-enc','UTF-8','-layout','-f',str(p),'-l',str(p),PDF,'-'],capture_output=True,text=True).stdout
     L = [re.sub(r' {3,}',' ¦ ',l).strip(' ¦') for l in t.splitlines()]
     return [l for l in L if l and not re.fullmatch(r'[\d ¦]+',l) and not re.search(r'ĀVARAṆA$|^ART PROJECT|KHAḌGAMĀLĀ DEVĪS OF|^1ST: ',l)]
+def abhiseka(p):  # the "ABHIṢEKA MŪRTI?" answer: the Yes/No word to the right of "MŪRTI?" on the same line
+    t = subprocess.run(['pdftotext','-bbox','-f',str(p),'-l',str(p),PDF,'-'],capture_output=True,text=True).stdout
+    W = [(float(a),float(b),float(c),w) for a,b,c,w in re.findall(r'xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)"[^>]*>([^<]*)<', t)]
+    for x0,y0,x1,w in W:
+        if w == 'MŪRTI?':
+            ans = [(a-x1,v) for a,b,c,v in W if v in ('Yes','No') and abs(b-y0) < 6 and a > x1]
+            if ans: return min(ans)[1] == 'Yes'
+    return None
 def num_after(lines, key):
     for i,l in enumerate(lines):
         m = re.search(key+r'\s*(?:¦\s*)?(\d+)', l)
@@ -79,7 +87,7 @@ for av, grp, a, b in RANGES:
         if 'headed' in J and re.search(r'Three\b', J): cover = 'Three-headed snake'
         note = ' '.join(l[5:].strip() for l in L if l.startswith('NOTE:')) or None
         out.append(dict(av=av, grp=grp, page=p, name=name, quote=quote, color=color,
-            heads=num_after(L,'HEADS'), hands=len(attrs) or num_after(L,'HANDS'), seat=seat, cover=cover,
+            heads=num_after(L,'HEADS'), hands=len(attrs) or num_after(L,'HANDS'), seat=seat, cover=cover, abhi=abhiseka(p),
             attrs=attrs, desc=' '.join(desc) or None, mantra=mantra, note=note))
 FIX = {' ring ower ':' firing flower ','symbol of re ':'symbol of fire ',' ring flower':' firing flower',' a ower':' a flower','of re.':'of fire.','re ects':'reflects',' owers':' flowers',' ower ':' flower ','Ful ll':'Fulfill','Lique es':'Liquefies','In nite':'Infinite','sarvajṛmbhiṇī śakti śrī':'sarvavaśaṅkarī śakti śrī'}
 Q8 = {137:'The Mistress of All Desires: the thrust of the Divine, desiring to see Itself in many forms',
@@ -92,7 +100,7 @@ for d in out:
     if d['page'] in Q8: d['quote'] = Q8[d['page']]
     if d['page'] == 142:
         d['mantra'] = '“15” śrī śrī śrī sahasrākṣī rājarājeśvarī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ'
-        d['note'] = 'Brahmavidyā · Lalitā Mahātripurasundarī · Parā Bhaṭṭārikāmbā. “15” stands for the Pañcadaśī mantra, received from one’s Guru.'
+        d['note'] = 'Brahmavidyā · Lalitā Mahātripurasundarī · Parā Bhaṭṭārikāmbā. “15” stands for the Pañcadaśī, which the book gives as the mantra of this āvaraṇa.'
     if d['page'] == 93 and d['mantra']: d['mantra'] = d['mantra'].replace('sarvajṛmbhiṇī','sarvavaśaṅkarī')
     if not d['heads'] and d['attrs']: d['heads'] = 1
     if d['desc']: d['desc'] = re.split(r'\s(?:RH|LH)\s', d['desc'])[0]

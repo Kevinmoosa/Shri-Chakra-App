@@ -1,53 +1,52 @@
 // Content for the Śrī Cakra app. Āvaraṇa tables, devī placements and mantras follow
 // "Khaḍgamālā Devīs of Devipuram" (Tripura Tallikā, Sept 2026); per-devī data lives in data/devis.json.
 
+// The nine āvaraṇas exactly as the book's tables give them (pp. 22, 55, 73, 83, 101, 114, 126, 136, 141):
+// description, type of yoginīs, cakreśvarī, siddhi devī, mantra, mudrā with its bīja, and the part of the Devī's
+// body. temple: what the book records of the Meru temple at Devipuram (pp. 5, 11, 84, 85).
 export const AV = [
-  { n: 1, name: 'Trailokyamohana', en: 'The Wheel That Enchants the Three Worlds', shape: 'Bhūpura — the square earth-enclosure with four gates',
-    yog: 'Prakaṭā', yogEn: 'open, manifest', cak: 'Tripurā', sid: 'Aṇimā', sidEn: 'smallness', bija: 'aṁ āṁ sauḥ',
-    mudra: 'Sarvasaṅkṣobhiṇī', mudraEn: 'agitating all', mb: 'drāṁ', body: 'The Devī’s feet',
-    text: 'The outer square is the world of the waking senses. Its three lines hold 28 devīs: ten siddhis (powers), eight mātṛkās (mothers) — each one conquers an inner enemy: lust, anger, possessiveness, obsession, pride, jealousy, and the notions of sin and of virtue — and ten mudrā-śaktis.',
-    extra: 'At Devipuram all three groups stand along a single line around the Meru, and the four corners hold the yantras of Gaṇeśa (NE), Sūrya (SE), Viṣṇu (SW) and Śiva (NW).' },
-  { n: 2, name: 'Sarvāśāparipūraka', en: 'The Wheel That Fulfils All Desires', shape: 'Sixteen petals — the phases (kalās) of the moon',
-    yog: 'Guptā', yogEn: 'secret', cak: 'Tripureśī', sid: 'Laghimā', sidEn: 'lightness', bija: 'aiṁ klīṁ sauḥ',
-    mudra: 'Sarvavidrāviṇī', mudraEn: 'liquefying all', mb: 'drīṁ', body: 'The Devī’s thighs',
-    text: 'Sixteen Nityākalā devīs “attract” (ākarṣiṇī) desire, intellect, ego, sound, touch, form, taste, smell, mind, courage, memory, name, seed, self, immortality and the body — drawing every scattered part of you back into the Devī.' },
-  { n: 3, name: 'Sarvasaṅkṣobhaṇa', en: 'The Wheel That Agitates All', shape: 'Eight petals — the Aṣṭa Lakṣmīs',
-    yog: 'Guptatarā', yogEn: 'more secret, esoteric', cak: 'Tripurasundarī', sid: 'Mahimā', sidEn: 'greatness', bija: 'hrīṁ klīṁ sauḥ',
-    mudra: 'Sarvākarṣiṇī', mudraEn: 'attracting all', mb: 'klīṁ', body: 'The Devī’s mūlādhāra cakra',
-    text: 'Eight Anaṅga (“bodiless”) devīs embody love without limit — passion to create, girth, delight, desire, measure, energy, the urge to union and its garlands. At Devipuram each sits on a lotus beneath a three-headed snake.' },
-  { n: 4, name: 'Sarvasaubhāgyadāyaka', en: 'The Wheel That Bestows All Auspiciousness', shape: 'Fourteen triangles — the fourteen lokas',
-    yog: 'Sampradāyā', yogEn: 'traditional', cak: 'Tripuravāsinī', sid: 'Īśitvā', sidEn: 'control over self', bija: 'haiṁ hklīṁ hsauḥ',
-    mudra: 'Sarvavaśaṅkarī', mudraEn: 'controlling all', mb: 'blūṁ', body: 'The Devī’s svādhiṣṭhāna cakra',
-    text: 'Fourteen śaktis, one in each triangle, are the fourteen worlds and the fourteen great channels of the subtle body. They stir, melt, attract, delight, enchant, still, expand, control, colour, madden, accomplish, enrich, become every mantra and finally destroy all duality.',
-    extra: 'At Devipuram, Dattātreya’s pādukās stand at the entrance in front of Sarvasaṅkṣobhiṇī, flanked by the weapons of Viṣṇu, Śiva and Brahmā; the ground-floor sanctum holds Viśālākṣī, Kāmākṣī and Mīnākṣī.' },
-  { n: 5, name: 'Sarvārthasādhaka', en: 'The Wheel That Bestows All Wealth', shape: 'Ten outer triangles — the ten senses (jñānendriyas & karmendriyas)',
-    yog: 'Kulottīrṇā', yogEn: 'beyond all classification', cak: 'Tripurāśrī', sid: 'Vaśitvā', sidEn: 'control over others', bija: 'hsaiṁ hsklīṁ hssauḥ',
-    mudra: 'Sarvonmādinī', mudraEn: 'maddening all', mb: 'saḥ', body: 'The Devī’s maṇipūra cakra',
-    text: 'Ten devīs who give every accomplishment: achievement, wealth, what you love, auspiciousness, desire fulfilled, release from misery, from untimely death and from obstacles, beauty in every limb, and union.',
-    extra: 'Within this enclosure at Devipuram lies an empty hall holding a large golden Śrī Cakra Meru.' },
-  { n: 6, name: 'Sarvarakṣākara', en: 'The Wheel of Complete Protection', shape: 'Ten inner triangles — the elements and tanmātras',
-    yog: 'Nigarbhā', yogEn: 'without a womb', cak: 'Tripuramālinī', sid: 'Prākāmyā', sidEn: 'achievement', bija: 'hrīṁ klīṁ bleṁ',
-    mudra: 'Sarvamahāṅkuśā', mudraEn: 'directing all', mb: 'kroṁ', body: 'The Devī’s anāhata cakra',
-    text: 'Ten devīs of protection: omniscience, omnipotence, sovereignty, knowledge, healing, support, the removal of sin, bliss, protection itself and the fruit of every wish.' },
-  { n: 7, name: 'Sarvarogahara', en: 'The Wheel That Destroys All Illness', shape: 'Eight triangles — the Vāgdevatās, goddesses of speech',
-    yog: 'Rahasyā', yogEn: 'secret', cak: 'Tripurāsiddhā', sid: 'Bhukti', sidEn: 'enjoyment', bija: 'hrīṁ śrīṁ sauḥ',
-    mudra: 'Sarvakhecarī', mudraEn: 'moving in all space', mb: 'hskhphreṁ', body: 'The Devī’s viśuddhi cakra',
-    text: 'The eight Vāgdevatās — Vaśinī to Kaulinī — each hold one group of the Sanskrit letters, so together they are all sound and speech. Tradition says they composed the Lalitā Sahasranāma at the Devī’s command. Each carries bow, arrow, vīṇā and book.' },
-  { n: 8, name: 'Sarvasiddhiprada', en: 'The Wheel That Bestows All Powers', shape: 'The central triangle — time, space and interval',
-    yog: 'Atirahasyā', yogEn: 'most secret', cak: 'Tripurāmbā', sid: 'Icchā', sidEn: 'will power', bija: 'hsraiṁ hsrklīṁ hsrsauḥ',
-    mudra: 'Sarvabījā', mudraEn: 'embodiment of all knowledge', mb: 'hsauḥ', body: 'The Devī’s ājñā cakra',
-    text: 'Three corners, three powers: Mahākāmeśvarī (desire, rajas, icchā), Mahāvajreśvarī (knowledge, sattva, jñāna) and Mahābhagamālinī (action, tamas, kriyā). Their mantras carry the three kūṭas of the Pañcadaśī. Around the triangle stand the Devī’s four weapons — arrows, bow, noose and goad.' },
-  { n: 9, name: 'Sarvānandamaya', en: 'The Wheel of Complete, Pure Bliss', shape: 'Bindu — transcendence',
-    yog: 'Parāpararahasyā', yogEn: 'the most transcendental secret', cak: 'Mahātripurasundarī', sid: 'Prāpti', sidEn: 'attainment', bija: 'Pañcadaśī',
-    mudra: 'Sarvayonī', mudraEn: 'the source of all', mb: 'aiṁ', body: 'The Devī’s sahasrāra cakra',
-    text: 'The point where everything returns: Śrī Śrī Mahābhaṭṭārikā, Lalitā Mahātripurasundarī, seated upon Śiva and holding noose, goad, sugarcane bow and flower arrows. All the devīs of the outer enclosures are her own rays.',
-    extra: 'At the summit of the Devipuram Meru is the granite mūrti of Śrī Śrī Śrī Sahasrākṣī Rājarājeśvarī.' },
+  { n: 1, name: 'Trailokyamohana', en: 'The Wheel That Enchants the Three Worlds', body: 'Feet', desc: 'Bhūpura', descEn: 'Earthworks',
+    yog: 'Prakaṭā', yogEn: 'Open / public', cak: 'Tripurā', sid: 'Aṇimā', sidEn: 'Smallness', mantra: 'aṁ āṁ sauḥ',
+    mudra: 'Sarvasaṅkṣobhiṇī', mudraEn: 'Agitating all', mb: 'drāṁ', pages: [21, 53],
+    temple: ['At Devipuram the siddhis, mātṛkās and mudrās are all aligned along a single line of the bhūpura, following the temple rather than the classical layout.',
+      'In the four corners are the yantras of Gaṇeśa (NE), Sūrya (SE), Viṣṇu (SW) and Śiva (NW).'] },
+  { n: 2, name: 'Sarvāśāparipūraka', en: 'The Wheel That Fulfils All Desires', body: 'Thighs', desc: '16 petals', descEn: 'Phases of the moon',
+    yog: 'Guptā', yogEn: 'Secret', cak: 'Tripureśī', sid: 'Laghimā', sidEn: 'Lightness', mantra: 'aiṁ klīṁ sauḥ',
+    mudra: 'Sarvavidrāviṇī', mudraEn: 'Liquefying all', mb: 'drīṁ', pages: [54, 71], temple: [] },
+  { n: 3, name: 'Sarvasaṅkṣobhaṇa', en: 'The Wheel That Agitates All', body: 'Mūlādhāra Cakra', desc: '8 petals', descEn: 'Aṣṭa Lakṣmīs',
+    yog: 'Guptatarā', yogEn: 'Esoteric', cak: 'Tripurasundarī', sid: 'Mahimā', sidEn: 'Greatness', mantra: 'hrīṁ klīṁ sauḥ',
+    mudra: 'Sarvākarṣiṇī', mudraEn: 'Attracting all', mb: 'klīṁ', pages: [72, 81], temple: [] },
+  { n: 4, name: 'Sarvasaubhāgyadāyaka', en: 'The Wheel That Bestows All Auspiciousness', body: 'Svādhiṣṭhāna Cakra', desc: '14 triangles', descEn: 'Fourteen lokas',
+    yog: 'Sampradāyā', yogEn: 'Traditional', cak: 'Tripuravāsinī', sid: 'Īśitvā', sidEn: 'Control over self', mantra: 'haiṁ hklīṁ hsauḥ',
+    mudra: 'Sarvavaśaṅkarī', mudraEn: 'Controlling all', mb: 'blūṁ', pages: [82, 99],
+    temple: ['Dattātreya’s pādukās are enshrined at the entrance, in front of Sarvasaṅkṣobhiṇī, flanked by the āyudhas of Viṣṇu (cakra and śaṅkha), Śiva (ḍamaru and yoga-daṇḍa) and Brahmā (akṣamālā and kamaṇḍalu).',
+      'The ground-floor sanctum holds Viśālākṣī (white; two lotuses, rosary and water pot), Kāmākṣī (white; goad, noose, flower arrows and sugarcane bow) and Mīnākṣī (green; lotus and parrot, her other hand hanging down).'] },
+  { n: 5, name: 'Sarvārthasādhaka', en: 'The Wheel That Bestows All Wealth', body: 'Maṇipūra Cakra', desc: '10 outer triangles', descEn: 'Jñānendriyas and karmendriyas',
+    yog: 'Kulottīrṇā', yogEn: 'Beyond all classifications', cak: 'Tripurāśrīḥ', sid: 'Vaśitvā', sidEn: 'Control over others', mantra: 'hsaiṁ hsklīṁ hssauḥ',
+    mudra: 'Sarvonmādinī', mudraEn: 'Maddening all', mb: 'saḥ', pages: [100, 112],
+    temple: ['Within this āvaraṇa lies an empty hall containing a large golden Śrīcakra Meru.'] },
+  { n: 6, name: 'Sarvarakṣākara', en: 'The Wheel of Complete Protection', body: 'Anāhata Cakra', desc: '10 inner triangles', descEn: 'Elements and tanmātras',
+    yog: 'Nigarbhā', yogEn: 'Without a womb', cak: 'Tripuramālinī', sid: 'Prākāmyā', sidEn: 'Achievement', mantra: 'hrīṁ klīṁ bleṁ',
+    mudra: 'Sarvamahāṅkuśā', mudraEn: 'Directing all', mb: 'kroṁ', pages: [113, 124], temple: [] },
+  { n: 7, name: 'Sarvarogahara', en: 'The Wheel That Destroys All Illness', body: 'Viśuddhi Cakra', desc: '8 triangles', descEn: 'Vāk devatās',
+    yog: 'Rahasyā', yogEn: 'Secret', cak: 'Tripurāsiddhā', sid: 'Bhuktī', sidEn: 'Enjoyment', mantra: 'hrīṁ śrīṁ sauḥ',
+    mudra: 'Sarvakhecarī', mudraEn: 'Moving in all space', mb: 'hskhphreṁ', pages: [125, 134],
+    temple: ['Within the dome are pañcaloha mūrtis of the seventh and eighth āvaraṇas.'] },
+  { n: 8, name: 'Sarvasiddhiprada', en: 'The Wheel That Bestows All Powers', body: 'Ājñā Cakra', desc: 'Triangle', descEn: 'Time, space and interval',
+    yog: 'Atirahasyā', yogEn: 'The most secret', cak: 'Tripurāmbā', sid: 'Icchā', sidEn: 'Will power', mantra: 'hsraiṁ hsrklīṁ hsrsauḥ',
+    mudra: 'Sarvabījā', mudraEn: 'Embodiment of all knowledge', mb: 'hsauḥ', pages: [135, 139],
+    temple: ['The book’s diagram sets the Devī’s four weapons around the triangle: bāṇa, cāpa, pāśa and aṅkuśa.',
+      'Within the dome are pañcaloha mūrtis of the seventh and eighth āvaraṇas.'] },
+  { n: 9, name: 'Sarvānandamaya', en: 'The Wheel of Complete, Pure Bliss', body: 'Sahasrāra Cakra', desc: 'Bindu', descEn: 'Transcendence',
+    yog: 'Parāpararahasyā', yogEn: 'The most transcendental secret', cak: 'Mahātripurasundarī', sid: 'Prāptī', sidEn: 'Attainment', mantra: 'pañcadaśī',
+    mudra: 'Sarvayonī', mudraEn: 'The source of all', mb: 'aiṁ', pages: [140, 142],
+    temple: ['At the summit, within the dome, is the granite mūrti of Śrī Śrī Śrī Sahasrākṣī Rājarājeśvarī.'] },
 ];
 
-export const CIRCLES = { name: 'Trivṛtta — the three circles', en: 'Between the square and the lotus',
-  text: 'Three concentric circles separate the earthly square from the unfolding lotus. No separate group of devīs is worshipped here: they mark the passage from the outer world into the Devī’s own petals. Tap inward to continue to the sixteen petals.' };
+export const CIRCLES = { name: 'Trivṛtta — the three circles', en: 'Between the bhūpura and the sixteen petals',
+  text: 'The Meru’s three circles lie between the square of the bhūpura and the sixteen petals. The book places no devīs on them.' };
 
-export const GRP = { siddhi: 'Siddhis', matrka: 'Mātṛkās', mudra: 'Mudrā-śaktis' };
+export const GRP = { siddhi: 'Siddhis', matrka: 'Mātṛkās', mudra: 'Mudrās' };
 
 export const DHYANA = `āraktābhāṁ trinetrām aruṇimavasanāṁ ratnatāṭaṅkaramyāṁ
 hastāmbhojaiḥ sapāśāṅkuśamadanadhanuḥ sāyakair visphurantīm |
@@ -71,7 +70,8 @@ export const OPEN = [
 // [name, meaning] pairs are names without a separate mūrti in the Devipuram Meru.
 // at: the āvaraṇa the Meru shows while a section is recited (the limbs, Nityās and gurus are worshipped in the
 // trikoṇa); climb: the section's names go one per āvaraṇa, outermost first. sa and d: the Sanskrit title and the
-// introduction shown in Learn mode (sections without them are introduced by their āvaraṇa).
+// introduction shown in Learn mode. Sections without av are the stotra's traditional opening and closing, which
+// the book does not cover; the app recites them only when the full stotra is chosen.
 const P = (s) => s.split(', ').map((x) => { const [a, b] = x.split(' = '); return b ? [a, b] : a; });
 export const KH = [
   { t: 'Invocation', sa: 'śrīdevī khaḍgamālā', d: 'Khaḍga is the sword, and mālā the garland: the sword of wisdom that separates, classifies and knows. In one long breath the garland names every devī of the Śrī Cakra, from the Devī’s own limbs to the bindu. Guruji: as you recite each name, let that part of the Śrī Cakra spring up in your mind’s eye. It opens with her seed syllables, calling Tripurasundarī into the heart.', items: P('oṁ aiṁ hrīṁ śrīṁ aiṁ klīṁ sauḥ oṁ namas tripurasundari = Salutation to Tripurasundarī with her seed syllables') },
@@ -81,15 +81,15 @@ export const KH = [
   { t: 'Siddhaugha — the perfected lineage', sa: 'siddhaugha', d: 'The perfected (siddha) gurus, who realized the vidyā and handed it on.', at: 8, items: P('kālatāpanamayi = Perfected guru, dharmācāryamayi = Perfected guru, muktakeśīśvaramayi = Perfected guru, dīpakalānāthamayi = Perfected guru') },
   { t: 'Mānavaugha — the human lineage', sa: 'mānavaugha', d: 'The human gurus: the lineage come down to earth, all the way to the teacher from whom you learn.', at: 8, items: P('viṣṇudevamayi = Human guru, prabhākaradevamayi = Human guru, tejodevamayi = Human guru, manojadevamayi = Human guru, kalyāṇadevamayi = Human guru, vāsudevamayi = Human guru, ratnadevamayi = Human guru, śrīrāmānandamayi = Human guru') },
   { t: 'Āvaraṇa 1 · Siddhis', av: 1, grp: 'siddhi', items: P('aṇimāsiddhe, laghimāsiddhe, garimāsiddhe = Heaviness — named in the stotra; the Meru enshrines ten siddhis, mahimāsiddhe, īśitvasiddhe, vaśitvasiddhe, prākāmyasiddhe, bhuktisiddhe, icchāsiddhe, prāptisiddhe, sarvakāmasiddhe') },
-  { t: 'Āvaraṇa 1 · Mātṛkās', sa: 'aṣṭa mātṛkāḥ', d: 'Eight mothers stand next on the bhūpura line. Each conquers an inner enemy: lust, anger, possessiveness, obsession, pride, jealousy, and the notions of sin and of virtue.', av: 1, grp: 'matrka', items: P('brāhmi, māheśvari, kaumāri, vaiṣṇavi, vārāhi, māhendri, cāmuṇḍe, mahālakṣmi') },
-  { t: 'Āvaraṇa 1 · Mudrās', sa: 'daśa mudrāśaktayaḥ', d: 'Ten mudrā-śaktis, the powers of the ten mudrās. Each presides over an enclosure, and her mudrā is shown when that enclosure is worshipped; Sarvatrikhaṇḍā holds them all.', av: 1, grp: 'mudra', items: P('sarvasaṅkṣobhiṇi, sarvavidrāviṇi, sarvākarṣiṇi, sarvavaśaṅkari, sarvonmādini, sarvamahāṅkuśe, sarvakhecari, sarvabīje, sarvayone, sarvatrikhaṇḍe'), close: 'trailokyamohana cakrasvāmini, prakaṭayogini' },
+  { t: 'Āvaraṇa 1 · Mātṛkās', sa: 'aṣṭa mātṛkāḥ', d: 'Eight mothers, on the same line of the bhūpura. The book names each with what she conquers: kāma (lust), krodha (anger), lobha (possessiveness), moha (obsessiveness), mada (pride), mātsarya (jealousy), pāpa (the notion of sin) and puṇya (the notion of virtue).', av: 1, grp: 'matrka', items: P('brāhmi, māheśvari, kaumāri, vaiṣṇavi, vārāhi, māhendri, cāmuṇḍe, mahālakṣmi') },
+  { t: 'Āvaraṇa 1 · Mudrās', sa: 'daśa mudrāśaktayaḥ', d: 'Ten mudrā devīs complete the line. In the book’s tables the first nine return, in order, as the mudrā of each āvaraṇa — Sarvasaṅkṣobhiṇī at the feet up to Sarvayonī at the bindu; the tenth is Sarvatrikhaṇḍā, “She Who Is the Triad of Awareness”.', av: 1, grp: 'mudra', items: P('sarvasaṅkṣobhiṇi, sarvavidrāviṇi, sarvākarṣiṇi, sarvavaśaṅkari, sarvonmādini, sarvamahāṅkuśe, sarvakhecari, sarvabīje, sarvayone, sarvatrikhaṇḍe'), close: 'trailokyamohana cakrasvāmini, prakaṭayogini' },
   { t: 'Āvaraṇa 2', av: 2, items: P('kāmākarṣiṇi, buddhyākarṣiṇi, ahaṅkārākarṣiṇi, śabdākarṣiṇi, sparśākarṣiṇi, rūpākarṣiṇi, rasākarṣiṇi, gandhākarṣiṇi, cittākarṣiṇi, dhairyākarṣiṇi, smṛtyākarṣiṇi, nāmākarṣiṇi, bījākarṣiṇi, ātmākarṣiṇi, amṛtākarṣiṇi, śarīrākarṣiṇi'), close: 'sarvāśāparipūraka cakrasvāmini, guptayogini' },
   { t: 'Āvaraṇa 3', av: 3, items: P('anaṅgakusume, anaṅgamekhale, anaṅgamadane, anaṅgamadanāture, anaṅgarekhe, anaṅgavegini, anaṅgāṅkuśe, anaṅgamālini'), close: 'sarvasaṅkṣobhaṇa cakrasvāmini, guptatarayogini' },
   { t: 'Āvaraṇa 4', av: 4, items: P('sarvasaṅkṣobhiṇi, sarvavidrāviṇi, sarvākarṣiṇi, sarvāhlādini, sarvasammohini, sarvastambhini, sarvajṛmbhiṇi, sarvavaśaṅkari, sarvarañjani, sarvonmādini, sarvārthasādhike, sarvasampattipūriṇi, sarvamantramayi, sarvadvandvakṣayaṅkari'), close: 'sarvasaubhāgyadāyaka cakrasvāmini, sampradāyayogini' },
   { t: 'Āvaraṇa 5', av: 5, items: P('sarvasiddhiprade, sarvasampatprade, sarvapriyaṅkari, sarvamaṅgalakāriṇi, sarvakāmaprade, sarvaduḥkhavimocani, sarvamṛtyupraśamani, sarvavighnanivāriṇi, sarvāṅgasundari, sarvasaubhāgyadāyini'), close: 'sarvārthasādhaka cakrasvāmini, kulottīrṇayogini' },
   { t: 'Āvaraṇa 6', av: 6, items: P('sarvajñe, sarvaśakte, sarvaiśvaryapradāyini, sarvajñānamayi, sarvavyādhivināśini, sarvādhārasvarūpe, sarvapāpahare, sarvānandamayi, sarvarakṣāsvarūpiṇi, sarvepsitaphalaprade'), close: 'sarvarakṣākara cakrasvāmini, nigarbhayogini' },
   { t: 'Āvaraṇa 7', av: 7, items: P('vaśini, kāmeśvari, modini, vimale, aruṇe, jayini, sarveśvari, kauḷini'), close: 'sarvarogahara cakrasvāmini, rahasyayogini' },
-  { t: 'The four weapons', sa: 'āyudha devatāḥ', d: 'Around the central triangle stand the Devī’s four weapons as goddesses: the flower arrows (the five subtle senses), the sugarcane bow (the mind), the noose (attachment) and the goad (anger turned to restraint).', av: 8, items: P('bāṇini = Arrows — the five subtle senses, cāpini = Sugarcane bow — the mind, pāśini = Noose — attachment (rāga), aṅkuśini = Goad — anger (krodha) turned to restraint') },
+  { t: 'The four weapons', sa: 'āyudha devatāḥ', d: 'The book’s diagram of this āvaraṇa sets the Devī’s four weapons around the triangle — bāṇa, cāpa, pāśa and aṅkuśa. The stotra names each as a goddess.', av: 8, items: P('bāṇini = She of the arrows (bāṇa), cāpini = She of the bow (cāpa), pāśini = She of the noose (pāśa), aṅkuśini = She of the goad (aṅkuśa)') },
   { t: 'Āvaraṇa 8', av: 8, items: P('mahākāmeśvari, mahāvajreśvari, mahābhagamālini, mahāśrīsundari = The great beautiful one — named in the stotra'), close: 'sarvasiddhiprada cakrasvāmini, atirahasyayogini' },
   { t: 'Āvaraṇa 9 · Bindu', av: 9, items: P('śrī śrī mahābhaṭṭārike'), close: 'sarvānandamaya cakrasvāmini, parāpararahasyayogini' },
   { t: 'The nine Cakreśvarīs', sa: 'cakreśvaryaḥ', d: 'The nine queens of the enclosures, saluted in one sweep from the outer square to the bindu: Tripurā, Tripureśī, Tripurasundarī and the rest, ending in Mahātripurasundarī.', climb: true, items: P('tripure = Tripurā — 1st enclosure, tripureśi = Tripureśī — 2nd, tripurasundari = Tripurasundarī — 3rd, tripuravāsini = Tripuravāsinī — 4th, tripurāśrīḥ = Tripurāśrī — 5th, tripuramālini = Tripuramālinī — 6th, tripurāsiddhe = Tripurāsiddhā — 7th, tripurāmbe = Tripurāmbā — 8th, mahātripurasundari = Mahātripurasundarī — the bindu') },
@@ -138,5 +138,8 @@ export const TEACH = [
   ['This Navāvaraṇa pūjā is nothing but going around the Śrī Yantra in a particular sequence. And one has to be able to do this Navāvaraṇa pūjā internally in the mind.', 'Visualizing Śrīcakra'],
   ['When without effort the whole Śrī Yantra is visible in your mind, then the siddhi is approaching.', 'Visualizing Śrīcakra'],
   ['The nature of each of the śaktis is indicated by the corresponding name … How she does it, that you can find out from her if you spend sufficient time with her.', 'Meditation on a Devī'],
+  ['The power comes from intensifying concentration to visualize the form, hear the sound, feel the touch, taste, and smell of the divine perfume of the goddess manifesting that part of the ever youthful goddess.', 'Guruji’s introduction to the Khaḍgamālā'],
+  ['Initially, you try to only visualize the Śrī Yantra. Don’t try to worry about where it is located in the body. That is a separate aspect.', 'Visualizing Śrīcakra'],
+  ['Sit in front of the icons. Talk to them. Listen to the answers in your mind.', 'Message from Guruji'],
   ['All the powers shown here are dormant in you subconsciously. Your sadhana consists in bringing these powers out to use them for loving yourself, improving yourself and all those around you.', 'Message from Guruji'],
 ];

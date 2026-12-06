@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Śrī Cakra</title>
-<meta name="description" content="Śrī Devī Khaḍgamālā in Devanagari and IAST, with the form of every devī of the Devipuram Meru; a 3D Śrī Meru, guided pūjā and a japa counter.">
+<meta name="description" content="Śrī Devī Khaḍgamālā as an ascent through the Devī’s body, from her feet to the bindu, with the form, details and placement of every devī of the Devipuram Meru; in Devanagari and IAST. With a 3D Śrī Meru, pūjā and a japa counter.">
 <meta name="theme-color" content="#17060a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif+Display:wght@500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <style>
 /* VOICE: devotional, quiet and exact — a temple at night, gold catching lamplight.
-   IDEA: the Khaḍgamālā is the home: one tap to begin, each devī's form appearing as her name is sung.
+   IDEA: the Khaḍgamālā is an ascent through the Devī's body — feet, thighs, the cakras, the crown, then the empty point.
    PICTURE: the book's gold line drawing of each devī with her mūrti photograph; the real 3D Meru from the user's STL follows along.
    COLOUR and TYPE: kumkum-black ground, temple gold, vermilion accent; Noto Serif Devanagari for Sanskrit, Noto Serif Display titles, Noto Sans text (full IAST).
    LAYOUT: phone-first stack — Meru, journey bar, enclosure card; two columns above 900px; tab bar at the foot. */
@@ -88,12 +88,39 @@ ul.hold{list-style:none;padding:0;margin:0;display:grid;gap:4px}ul.hold li{displ
 .chip[data-dv]{border-color:#7a4a2a}.close{color:var(--gold);font-style:italic;margin-top:10px}
 .opening{margin:12px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px}.opening summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
 .verse{white-space:pre-line;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;line-height:1.5}
+/* the ascent: the Devī's body with the nine āvaraṇas marked */
+.hgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px;align-items:center;text-align:left;margin:6px 0 4px}
+.hgrid .lede{font-size:16px}#khGo{justify-items:stretch}.hgrid .go{width:100%}
+@media(max-width:520px){.hgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:10px}.hgrid .lede{font-size:14px;margin-bottom:6px}.go{font-size:18px;min-height:62px}}
+.bpic{display:grid;justify-items:center;gap:4px}.bpic i{display:block;width:100%;aspect-ratio:1;background-repeat:no-repeat;mix-blend-mode:screen}
+.bpic b{font:italic 600 17px/1.2 "Noto Serif Display",Georgia,serif;color:var(--gold);text-align:center}
+#khBody{text-align:center}#khBody .kick{margin:4px 0 0}
+ol.ascent{list-style:none;padding:0;margin:0;display:flex;flex-direction:column-reverse;gap:6px}
+.st{display:flex;gap:8px;align-items:stretch}.strow{flex:1;display:flex;gap:12px;align-items:center;text-align:left;border-radius:14px;padding:8px 12px;min-height:60px}
+.strow>span:last-child{display:grid}.sthumb{flex:none;width:58px}.strow b{font-family:"Noto Serif Display",Georgia,serif;font-size:18px;font-weight:600}.strow small{color:var(--mute);font-size:13px;line-height:1.4}.strow small .dev{color:var(--ink)}
+.st.done .strow{border-color:#7a4a2a}.st.done .strow b::after{content:' ✓';color:var(--gold)}.st .sm{align-self:center}
+.st.beyond{align-items:center;gap:12px;padding:8px 12px;border:1px dashed var(--line);border-radius:14px}.st.beyond>span:last-child{display:grid}.st.beyond small{color:var(--mute);font-size:13px}
+.tag2{font:400 12px "Noto Sans",sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tog2{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--mute);font-size:14px;min-height:44px;max-width:440px;margin:4px auto;text-align:left}.tog2 input{flex:none;width:20px;height:20px;accent-color:var(--gold)}
+/* as the book shows her: details, attributes, placement */
+table.att{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}table.att th{text-align:left;color:var(--mute);font-weight:400;font-size:13px;padding:4px 10px;border-bottom:1px solid var(--line)}table.att td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.att td:first-child{border-right:1px solid var(--line)}
+.place{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:14px;align-items:center;margin:8px 0}.place p{margin:0;color:var(--mute);font-size:15px}
+.bookfig{margin:12px 0;padding:10px 10px 6px;background:#fff;border-radius:14px}.bookfig img{display:block;width:100%;height:auto;max-width:560px;margin:auto}
+.bookfig figcaption{color:#6b5446;font-size:12px;text-align:center;margin-top:4px}
+/* reader layers: her form, her body, the Meru, the empty point */
+.rlayer{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(55% 60% at 50% 50%,#4a1820,var(--bg) 85%)}
+#rbmap .bpic{height:100%;grid-template-rows:minmax(0,1fr) auto;padding:8px 0 10px}#rbmap .bpic i{height:100%;width:auto}
+.rbeyond{background:#000}.rbeyond .bpic{height:100%;padding:6% 0}.rbeyond .bpic i{height:100%;width:auto;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.45}}
+.rmini{position:absolute;left:max(4vw,12px);bottom:8px;z-index:4;width:min(22vw,96px);pointer-events:none;background:#000;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#rstn{position:absolute;left:50%;top:10px;z-index:5;transform:translate(-50%,-8px);background:#17060ae6;border:1px solid var(--kum);border-radius:999px;padding:5px 16px;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:.35s;pointer-events:none}#rstn.on{opacity:1;transform:translate(-50%,0)}
+.beyond-on{background:#000}.beyond-on .rtop,.beyond-on .rctl{opacity:.55}
 /* reader */
 .reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 8px) max(4vw,16px) calc(12px + var(--bot))}
 .rtop{display:flex;gap:8px;align-items:center;color:var(--gold)}.rtop span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rtop button{min-height:40px;padding:0 13px;font-size:14px;flex:none}.rtop [data-rclose]{width:44px;padding:0;font-size:22px}.rtop [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b0a00;font-weight:600}
 .rvis{position:relative;height:min(44vh,460px);margin:6px calc(-1 * max(4vw,16px)) 0}.learn .rvis{height:min(32vh,340px)}
-.rmeru,.rform{position:absolute;inset:0}.rmeru .stage{position:absolute;inset:0;height:auto}.rmeru .hint{display:none}.rmeru .tag{pointer-events:none}.rmeru .tag::after{content:none}
+.rmeru{position:absolute;inset:0}.rmeru .stage{position:absolute;inset:0;height:auto}.rmeru .hint{display:none}.rmeru .tag{pointer-events:none}.rmeru .tag::after{content:none}
 .rform{z-index:3}
 .rform,.sform{display:grid;place-items:center;padding:8px 0;isolation:isolate;cursor:zoom-in;background:radial-gradient(55% 60% at 50% 50%,#4a1820,var(--bg) 85%)}
 .sform{height:min(46vh,380px);margin:10px 0 14px;border-radius:16px;background:radial-gradient(55% 60% at 50% 50%,#4a1820,var(--card) 85%)}
@@ -148,26 +175,34 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 </style>
 </head>
 <body>
-<header class="top"><h1>Śrī Cakra</h1><p id="sub">The nine enclosures</p></header>
+<header class="top"><h1>Śrī Cakra</h1><p id="sub">Rising through her body</p></header>
 <main>
   <section id="v-khadgamala" class="view">
     <div class="wrap">
       <div class="hero">
         <h2 class="dev" lang="sa">श्रीदेवी खड्गमाला</h2>
-        <p class="en">Śrī Devī Khaḍgamālā — the garland of the sword</p>
-        <p class="lede">Every devī of the Śrī Cakra, named one by one from the Devī’s own limbs to the bindu. Her form appears as her name is sung, and the Meru shows where she sits.</p>
-        <div id="khGo"><button class="pri go" data-recite="0">Begin the Khaḍgamālā</button></div>
+        <p class="en">Śrī Devī Khaḍgamālā — rising through the body of the Devī</p>
+        <div class="hgrid">
+          <div id="khBody"></div>
+          <div>
+            <p class="lede">The garland begins at her feet. In the book each āvaraṇa is a part of the Devī’s body, and the names rise with it — up the cakras to her crown, and into the point beyond.</p>
+            <div id="khGo"><button class="pri go" data-recite="0">Begin at her feet</button></div>
+          </div>
+        </div>
         <div class="seg" id="khMode" role="group" aria-label="How to go through it"><button data-learn="0">Recite</button><button data-learn="1">Learn slowly</button></div>
         <p id="khModeTxt" class="muted"></p>
         <div class="seg" id="khScript" role="group" aria-label="Script"><button data-script="deva" class="dev" lang="sa">देवनागरी</button><button data-script="both">Both</button><button data-script="iast">IAST</button></div>
+        <label class="tog2"><input type="checkbox" id="khFull"> <span>Full stotra: add the traditional opening and closing names, which the book does not cover</span></label>
         <p id="khCount" class="muted"></p>
       </div>
-      <blockquote><p>As you are reciting each name, a portion of Śrīcakra should spring up in your mind’s eye.</p><cite>Guruji</cite></blockquote>
-      <h3>The garland, part by part</h3>
-      <p class="muted">Tap a gold-edged name to meet her: her form, her place in the Meru, what she holds and her mantra. <b>Learn</b> takes one part slowly, and remembers the names you have met.</p>
-      <div id="khText"></div>
+      <blockquote><p>How should you practice Khaḍgamālā? As you are reciting each name, a portion of Śrīcakra should spring up in your mind’s eye.</p><cite>Guruji · Introduction to the Khaḍgamālā</cite></blockquote>
+      <h3>The ascent</h3>
+      <p class="muted">Nine āvaraṇas, read from her feet upward. Tap one to open it as the book gives it — its place on her body, its table and its devīs. <b>Learn</b> takes one āvaraṇa slowly, each devī with her full page, and remembers the names you have met.</p>
+      <ol id="khAscent" class="ascent"></ol>
+      <blockquote><p>Khaḍga means a sword and mālā means a garland. Sword cuts the head, separating body from the mind. It can be interpreted also as wisdom, which separates, categorizes, and classifies. So it is a symbol of knowledge.</p><cite>Guruji · Introduction to the Khaḍgamālā</cite></blockquote>
+      <details class="opening"><summary>Every name of the stotra</summary><p class="muted">Tap a gold-edged name to meet her.</p><div id="khText"></div></details>
       <p class="note">In the Śrī Vidyā lineage, reciting these mantras is traditionally received through dīkṣā from a qualified guru. Let this be a companion to that guidance: the book it follows gives its mantras for study and contemplation.</p>
-      <p class="src">Devī drawings by Dewa Parta (Dopers Project) and photographs of the mūrtis in the Śrī Meru Nilayam, Devipuram, from <i>Khaḍgamālā Devīs of Devipuram</i>, published open access by Tripurā Tallikā.</p>
+      <p class="src">Everything on the ascent — the āvaraṇa tables, the Devī’s body, each devī’s form, details, attributes, mantra and placement — is from <i>Khaḍgamālā Devīs of Devipuram</i> (Tripurā Tallikā), published open access. Devī drawings by Dewa Parta (Dopers Project); photographs of the mūrtis in the Śrī Meru Nilayam, Devipuram.</p>
     </div>
   </section>
 
@@ -187,7 +222,7 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
   <section id="v-puja" class="view" hidden>
     <div class="wrap">
       <h2>Śrī Cakra Pūjā</h2>
-      <p class="lede">A simple devotional sequence you can follow at your own altar. The full Navāvaraṇa pūjā, with its nyāsas and mudrās, is learned from a Guru.</p>
+      <p class="lede">A simple devotional sequence you can follow at your own altar. These steps are traditional, not from the book; the full Navāvaraṇa pūjā, with its nyāsas and mudrās, is learned from a Guru.</p>
       <div class="row"><span id="pujaProg" class="muted"></span><button id="pujaReset">Start fresh</button></div>
       <ol id="pujaList" class="steps"></ol>
     </div>
@@ -209,12 +244,16 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 
   <section id="v-learn" class="view" hidden>
     <div class="wrap">
+      <h2>From the book</h2>
+      <p class="muted">Guruji’s words, as <i>Khaḍgamālā Devīs of Devipuram</i> gives them.</p>
+      <div id="teach"></div>
+      <h3>Every devī of the Meru</h3><input id="q" type="search" placeholder="Search a name, colour, seat, weapon or part of her body" aria-label="Search devīs"><ul id="all" class="devis" style="margin-top:10px"></ul>
+      <h2 style="margin-top:1.6em">Beyond the book</h2>
+      <p class="muted">Traditional Śrī Vidyā material that the book does not cover.</p>
       <div id="today" class="today"></div>
       <h3>Daśa Mahāvidyā — the ten wisdom goddesses</h3><div id="mv"></div>
-      <h3>The sixteen Nityās</h3><p class="muted">Fifteen Nityās sit on the sides of the central triangle, one for each lunar day, waxing forward and waning back.</p><ol id="nity" class="nity"></ol>
-      <h3>All devīs of the Meru</h3><input id="q" type="search" placeholder="Search a name, colour, seat or weapon" aria-label="Search devīs"><ul id="all" class="devis" style="margin-top:10px"></ul>
-      <h3>From Guruji’s teaching</h3><div id="teach"></div>
-      <p class="src">Devī iconography, placements, mantras, drawings (by Dewa Parta) and mūrti photographs: <i>Khaḍgamālā Devīs of Devipuram</i> (Tripurā Tallikā, 2026), documenting the Śrī Meru Nilayam built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī. Mahāvidyā and pūjā texts are traditional. 3D model: your Śrī Cakra Meru.</p>
+      <h3>The sixteen Nityās</h3><p class="muted">Fifteen Nityās, one for each lunar day, waxing forward and waning back; the sixteenth is Lalitā herself.</p><ol id="nity" class="nity"></ol>
+      <p class="src">Devī iconography, placements, mantras, the āvaraṇa tables, drawings (by Dewa Parta) and mūrti photographs: <i>Khaḍgamālā Devīs of Devipuram</i> (Tripurā Tallikā, 2026), documenting the Śrī Meru Nilayam built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī. Mahāvidyā, Nityā and pūjā texts are traditional. 3D model: your Śrī Cakra Meru.</p>
     </div>
   </section>
 </main>
@@ -231,7 +270,7 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 
 <div id="reader" class="reader" hidden>
   <div class="rtop"><span id="rh"></span><button id="rlearn" aria-pressed="false">Learn</button><button id="rview">Meru</button><button data-rclose aria-label="Close">×</button></div>
-  <div id="rvis" class="rvis"><div id="rmeru" class="rmeru"></div><div id="rform" class="rform" data-ph title="Tap to see her mūrti" hidden><div class="fbox"></div></div></div>
+  <div id="rvis" class="rvis"><div id="rmeru" class="rmeru"></div><div id="rbmap" class="rlayer" hidden></div><div id="rform" class="rform rlayer" data-ph title="Tap to see her mūrti" hidden><div class="fbox"></div></div><div id="rbeyond" class="rlayer rbeyond" hidden></div><div id="rmini" class="rmini" hidden></div><div id="rstn" aria-live="polite"></div></div>
   <div id="rbody" class="rbody"><button id="rtap" class="rtap" aria-label="Next"><span id="rbig"></span><span id="riast"></span><span id="rsub"></span></button><div id="rmore" class="rmore"></div></div>
   <div class="rbar"><i id="rprog"></i></div>
   <div class="row rctl"><button id="rback" aria-label="Back">‹</button><span id="rpos" class="muted"></span><button id="rauto">Auto: off</button><button id="rnext" class="pri">Next ›</button></div>
