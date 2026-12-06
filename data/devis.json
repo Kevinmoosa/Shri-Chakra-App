@@ -1,0 +1,2932 @@
+[
+{
+"av": 1,
+"grp": "siddhi",
+"page": 24,
+"name": "Aṇimāsiddhī",
+"quote": "Smallness; Reduction to Atomic Size",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Blue lily (utpala)"
+],
+[
+"LH 2",
+"Ball of flowers (puṣpakanduka)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpaśarā)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ aṇimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 25,
+"name": "Laghimāsiddhī",
+"quote": "Lightness",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Śakti"
+],
+[
+"LH 2",
+"Vajra"
+],
+[
+"RH 1",
+"Cakra"
+],
+[
+"LH 1",
+"Spear (tomara)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ laghimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 26,
+"name": "Mahimāsiddhī",
+"quote": "Greatness; Expansion to Vast Size",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Blue lily (utpala)"
+],
+[
+"LH",
+"Skull bowl (kapāla)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ mahimāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 27,
+"name": "Īśitvasiddhī",
+"quote": "Control Over the Self and the Laws of Nature",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Citron (mātuluṅga)"
+],
+[
+"LH 2",
+"Drinking cup (pānapātra)"
+],
+[
+"RH 1",
+"Serpent noose (nāgapāśa)"
+],
+[
+"LH 1",
+"Bell (ghaṇṭā)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ īśitvasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 28,
+"name": "Vaśitvasiddhī",
+"quote": "Bringing Others Under Your Control",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Sword (kṛpāṇaka)"
+],
+[
+"LH 2",
+"Shield (carman)"
+],
+[
+"RH 1",
+"Cin mudrā"
+],
+[
+"LH 1",
+"Lotus (padma)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ vaśitvasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 29,
+"name": "Prākāmyasiddhī",
+"quote": "Fulfillment of Desires Beyond One’s Own",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Mace (gadā)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Axe (paraśu)"
+],
+[
+"LH 1",
+"Bell (ghaṇṭā)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ prākāmyasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 30,
+"name": "Bhuktisiddhī",
+"quote": "Power of Enjoyment",
+"color": "White",
+"heads": 1,
+"hands": 3,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ bhuktisiddhī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 31,
+"name": "Icchāsiddhī",
+"quote": "Power of Will",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (cāpa)"
+],
+[
+"RH 1",
+"Sword (khaḍga)"
+],
+[
+"LH 1",
+"Shield (carman)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ icchāsiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 32,
+"name": "Prāptisiddhī",
+"quote": "Attainment of all Needs",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Sword (asi)"
+],
+[
+"LH 2",
+"Shield (vahni-cakrākhya-phalaka)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ prāptisiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "siddhi",
+"page": 33,
+"name": "Sarvakāmasiddhī",
+"quote": "Fulfillment of all Desires",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Trident (triśūla)"
+],
+[
+"LH 2",
+"Skull (kapāla)"
+],
+[
+"RH 1",
+"Collyrium (siddhikajjala or siddhāñjana)"
+],
+[
+"LH 1",
+"Wish-fulfilling gem (cintāmaṇi)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ sarvakāmasiddhi śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 35,
+"name": "Brāhmī",
+"quote": "Kāma (Lust)",
+"color": "White",
+"heads": 4,
+"hands": 6,
+"seat": "Swan (haṃsa)",
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Spoon (sruva)"
+],
+[
+"LH 3",
+"Water pot (kuṇḍī)"
+],
+[
+"RH 2",
+"Noose (sūtra)"
+],
+[
+"LH 2",
+"Book (pustaka)"
+],
+[
+"RH 1",
+"Varada mudrā"
+],
+[
+"LH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ brāhmī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 36,
+"name": "Māheśvarī",
+"quote": "Krodha (Anger)",
+"color": "White",
+"heads": 5,
+"hands": 10,
+"seat": "Nandi",
+"cover": null,
+"attrs": [
+[
+"RH 5",
+"Sword (khaḍga)"
+],
+[
+"LH 5",
+"Noose (pāśa)"
+],
+[
+"RH 4",
+"Vajra"
+],
+[
+"LH 4",
+"Bell (ghaṇṭā)"
+],
+[
+"RH 3",
+"Trident (triśūla)"
+],
+[
+"LH 3",
+"Snake (nāga)"
+],
+[
+"RH 2",
+"Axe (paraśu)"
+],
+[
+"LH 2",
+"Goad (aṅkuśa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ māheśvarī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 37,
+"name": "Kaumārī",
+"quote": "Lobha (Possessiveness)",
+"color": "White",
+"heads": 6,
+"hands": 12,
+"seat": "Peacock (mayūra)",
+"cover": null,
+"attrs": [
+[
+"RH 6",
+"Arrow (bāṇa)"
+],
+[
+"LH 6",
+"Bow (cāpa)"
+],
+[
+"RH 5",
+"Vessel (pātra)"
+],
+[
+"LH 5",
+"Bell (ghaṇṭā)"
+],
+[
+"RH 4",
+"Staff (daṇḍa)"
+],
+[
+"LH 4",
+"Lotus (kamala)"
+],
+[
+"RH 3",
+"Flag (patākā)"
+],
+[
+"LH 3",
+"Rooster (kukkuṭa)"
+],
+[
+"RH 2",
+"Śakti"
+],
+[
+"LH 2",
+"Axe (paraśu)"
+],
+[
+"RH 1",
+"Varada mudrā"
+],
+[
+"LH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ kaumārī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 38,
+"name": "Vaiṣṇavī",
+"quote": "Moha (Obsessiveness)",
+"color": "White",
+"heads": 1,
+"hands": 6,
+"seat": "Garuḍa",
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Lotus (ambuja)"
+],
+[
+"LH 3",
+"Cakra"
+],
+[
+"RH 2",
+"Mace (gadā)"
+],
+[
+"LH 2",
+"Conch (śaṅkha)"
+],
+[
+"RH 1",
+"Varada mudrā"
+],
+[
+"LH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ vaiṣṇavī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 39,
+"name": "Vārāhī",
+"quote": "Mada (Pride)",
+"color": "White",
+"heads": 1,
+"hands": 6,
+"seat": "Buffalo (mahiṣa)",
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Staff (daṇḍa)"
+],
+[
+"LH 3",
+"Vessel (pātra)"
+],
+[
+"RH 2",
+"Sword (khaḍga)"
+],
+[
+"LH 2",
+"Shield (kheṭa)"
+],
+[
+"RH 1",
+"Varada mudrā"
+],
+[
+"LH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ vārāhī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 40,
+"name": "Māhendrī",
+"quote": "Mātsarya (Jealousy)",
+"color": "White",
+"heads": 1,
+"hands": 6,
+"seat": "Elephant (gaja)",
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Vajra"
+],
+[
+"LH 3",
+"Lotus (kamala)"
+],
+[
+"RH 2",
+"Noose (sutriṇī)"
+],
+[
+"LH 2",
+"Vessel (pātra)"
+],
+[
+"RH 1",
+"Varada mudrā"
+],
+[
+"LH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ māhendrī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 41,
+"name": "Cāmuṇḍā",
+"quote": "Pāpa (Notion of Sin)",
+"color": "White",
+"heads": 1,
+"hands": 10,
+"seat": "Corpse",
+"cover": null,
+"attrs": [
+[
+"RH 5",
+"Fly whisk (cāmara)"
+],
+[
+"LH 5",
+"Bow (dhanus)"
+],
+[
+"RH 4",
+"Cakra"
+],
+[
+"LH 4",
+"Axe (kuṭhāra)"
+],
+[
+"RH 3",
+"Pestle (musala)"
+],
+[
+"LH 3",
+"Staff (daṇḍa)"
+],
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Sword (khaḍga)"
+],
+[
+"LH 1",
+"Shield (kheṭa)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ cāmuṇḍā mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "matrka",
+"page": 42,
+"name": "Mahālakṣmī",
+"quote": "Puṇya (Notion of Virtue)",
+"color": "White",
+"heads": 1,
+"hands": 18,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 9",
+"Arrow (iṣu)"
+],
+[
+"LH 9",
+"Bow (dhanus)"
+],
+[
+"RH 8",
+"Cakra (sudarśana)"
+],
+[
+"LH 8",
+"Conch (jalaja)"
+],
+[
+"RH 7",
+"Axe (paraśu)"
+],
+[
+"LH 7",
+"Noose (pāśa)"
+],
+[
+"RH 6",
+"Sword (asi)"
+],
+[
+"LH 6",
+"Shield (carman)"
+],
+[
+"RH 5",
+"Śakti"
+],
+[
+"LH 5",
+"Vajra (kuliśa)"
+],
+[
+"RH 4",
+"Staff (daṇḍa)"
+],
+[
+"LH 4",
+"Bell (ghaṇṭā)"
+],
+[
+"RH 3",
+"Lotus (padma)"
+],
+[
+"LH 3",
+"Mace (gadā)"
+],
+[
+"RH 2",
+"Rosary (akṣasrak)"
+],
+[
+"LH 2",
+"Water pot (kuṇḍikā)"
+],
+[
+"RH 1",
+"Trident (śūla)"
+],
+[
+"LH 1",
+"Vessel of liquor (surābhājana)"
+]
+],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ mahālakṣmī mātṛdevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 44,
+"name": "Sarvasaṁkṣobhiṇī",
+"quote": "She Who Agitates All",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · drāṁ sarvasaṅkṣobhiṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 45,
+"name": "Sarvavidrāviṇī",
+"quote": "She Who Liquefies All",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · drīṁ sarvavidrāviṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 46,
+"name": "Sarvākarṣiṇī",
+"quote": "She Who Attracts All",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · klīṁ sarvākarṣiṇī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 47,
+"name": "Sarvavaśaṅkarī",
+"quote": "She Who Keeps Things Under Your Control",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · blūṁ sarvavaśaṅkarī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 48,
+"name": "Sarvonmādinī",
+"quote": "She Who Maddens all",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · saḥ sarvonmādinī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 49,
+"name": "Sarvamāhāṅkuśā",
+"quote": "She Who Goads and Directs all Into Action",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · kroṁ sarvamāhāṅkuśā mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 50,
+"name": "Sarvakhecarī",
+"quote": "She Who Can Move in all Space",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · hskhphreṁ sarvakhecarī mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 51,
+"name": "Sarvabīja",
+"quote": "She Who Embodies all Knowledge",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · hsauṁ sarvabīja mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 52,
+"name": "Sarvayoni",
+"quote": "She Who Is the Source, the Womb of all",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · aiṁ sarvayoni mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 1,
+"grp": "mudra",
+"page": 53,
+"name": "Sarvatrikhaṇḍā",
+"quote": "She Who Is the Triad of Awareness",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "aṁ āṁ sauḥ · hsraiṁ hsklrīṁ hsrauḥ sarvatrikhaṇḍā mudrāśakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 56,
+"name": "Kāmākarṣiṇī",
+"quote": "The Power to Attract Lust",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": "16-petalled lotus",
+"cover": "Peacock",
+"attrs": [],
+"desc": "Kāmākarṣiṇī is sitting on a 16-petalled lotus, accompanied by a Haṃsa bird (eating a lotus stem), and performing the Durgā (kāmakalā) nyāsa.",
+"mantra": "aiṁ klīṁ sauḥ kāmākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 57,
+"name": "Buddhyākarṣiṇī",
+"quote": "The Power to Attract Discrimination",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Swan (haṃsa)",
+"cover": "Three dolphins",
+"attrs": [],
+"desc": "Buddhyākarṣiṇī is depicted in contemplation, embodying discrimination. Like Sarasvatī, she is seated on a haṃsa — the bird renowned for separating milk from water, a symbol of discernment.",
+"mantra": "aiṁ klīṁ sauḥ buddhyākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 58,
+"name": "Ahaṅkārākarṣiṇī",
+"quote": "The Power to Attract Ego",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Moon",
+"cover": "Crocodile",
+"attrs": [],
+"desc": "Ahaṁkārākarṣiṇī is seated above the moon, the positioning of which appears to be a depiction of a “candra bindu”, placed in Ājñā.",
+"mantra": "aiṁ klīṁ sauḥ ahaṅkārākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 59,
+"name": "Śabdākarṣiṇī",
+"quote": "The Power to Attract Sound",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Sound waves",
+"cover": "Banana tree",
+"attrs": [],
+"desc": "Śabdākarṣiṇī sits in deep concentration, head tilted, hand cupped in a gesture of intent listening. She rests on concentric circles — sound waves rippling outward — pointing to Viśuddhi, the center of Space and Sound.",
+"mantra": "aiṁ klīṁ sauḥ śabdākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 60,
+"name": "Sparśākarṣiṇī",
+"quote": "The Power to Attract Touch",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Hexagon",
+"cover": "Peacock",
+"attrs": [],
+"desc": "Sparśākarṣiṇī touches a flower, seated upon a hexagon representing the Anāhata cakra — associated with the element of air and the sense of touch.",
+"mantra": "aiṁ klīṁ sauḥ sparśākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 61,
+"name": "Rūpākarṣiṇī",
+"quote": "The Power to Attract Form",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Fire",
+"cover": "Three dolphins",
+"attrs": [],
+"desc": "Rūpākarṣiṇī gazes at the [form of the] flower in her left hand, her lower body composed of fire. She is seated on a triangle — the geometric symbol of fire and the Maṇipūra cakra — with a triangle also marked on her palm.",
+"mantra": "aiṁ klīṁ sauḥ rūpākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 62,
+"name": "Rasākarṣiṇī",
+"quote": "The Power to Attract Taste",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "6-petalled lotus",
+"cover": "Crocodile",
+"attrs": [],
+"desc": "Rasākarṣiṇī sits upon a crocodile, resting on a six-petalled lotus, both symbols of Svādhiṣṭhāna. As she peels a banana, her desire to eat it reflects the attraction of the tongue and the pleasure of taste.",
+"mantra": "aiṁ klīṁ sauḥ rasākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 63,
+"name": "Gandhākarṣiṇī",
+"quote": "The Power to Attract Smell",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Earth",
+"cover": "Banana tree",
+"attrs": [],
+"desc": "Gandhākarṣiṇī sits upon a globe of the Earth — the Indian subcontinent highlighted — and inhales the fragrance of a flower she holds, evoking the earth element and the sense of smell, both associated with the Mūlādhāra cakra.",
+"mantra": "aiṁ klīṁ sauḥ gandhākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 64,
+"name": "Cittākarṣiṇī",
+"quote": "The Power to Attract Mind",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": "Peacock",
+"attrs": [],
+"desc": "Cittākarṣiṇī is standing on a 3-headed snake firing flower arrows.",
+"mantra": "aiṁ klīṁ sauḥ cittākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 65,
+"name": "Dhairyākarṣiṇī",
+"quote": "The Power to Attract Valor",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": "Three dolphins",
+"attrs": [],
+"desc": "Durgā, accompanied by her lion, is piercing an asura with her trident.",
+"mantra": "aiṁ klīṁ sauḥ dhairyākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 66,
+"name": "Smṛtyākarṣiṇī",
+"quote": "The Power to Attract Memory",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Clouds",
+"cover": "Crocodile",
+"attrs": [],
+"desc": "Smṛtyākarṣiṇī, perched on a cloud, inhales a flower's scent with her eyes closed, immersed in sweet memories.",
+"mantra": "aiṁ klīṁ sauḥ smṛtākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 67,
+"name": "Nāmākarṣiṇī",
+"quote": "The Power to Attract Name",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": "Navayoni yantra",
+"cover": "Banana tree",
+"attrs": [],
+"desc": "Bālāji in the female form of Bālā, standing on the Durgā yantra.",
+"mantra": "aiṁ klīṁ sauḥ nāmākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 68,
+"name": "Bījākarṣiṇī",
+"quote": "The Power to Attract Seed",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Bull",
+"cover": "Peacock",
+"attrs": [],
+"desc": "Bījākarṣiṇī is sitting on a white bull feeding a male child.",
+"mantra": "aiṁ klīṁ sauḥ bījākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 69,
+"name": "Ātmākarṣiṇī",
+"quote": "The Power to Attract Self",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Conch shell",
+"cover": "Three dolphins",
+"attrs": [],
+"desc": "Ātmākarṣiṇī, seated on a conch shell, gazes into a mirror, applying sindoor to her hairline.",
+"mantra": "aiṁ klīṁ sauḥ ātmākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 2,
+"grp": "",
+"page": 70,
+"name": "Āmṛtākarṣiṇī",
+"quote": "The Power to Attract Immortality",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Pot with nectar",
+"cover": "Crocodile",
+"attrs": [],
+"desc": "Amṛtākarṣiṇī sits upon a pot, pouring nectar over Mount Mandara, encircled by Vasuki — the churning rope of the gods and asuras. NOTE: This Devī is also featured in the Kāmākhyā temple.",
+"mantra": "aiṁ klīṁ sauḥ āmṛtākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": "This Devī is also featured in the"
+},
+{
+"av": 2,
+"grp": "",
+"page": 71,
+"name": "Śarīrākarṣiṇī",
+"quote": "The Power to Attract Mortality",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": "Liṅga",
+"cover": "Banana tree",
+"attrs": [],
+"desc": "Śarīrākarṣiṇī is seated on the Ānanda Bhairava liṅga.",
+"mantra": "aiṁ klīṁ sauḥ śarīrākarṣiṇī nityākalādevī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 74,
+"name": "Anaṅgakusumā",
+"quote": "Limitless passion to create",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH",
+"Abhaya mudrā"
+],
+[
+"LH",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgakusumā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 75,
+"name": "Anaṅgamekhalā",
+"quote": "Limitless girth",
+"color": "Blue",
+"heads": 1,
+"hands": 6,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 3",
+"Cakra"
+],
+[
+"LH 3",
+"Conch (śaṅkha)"
+],
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (dhanus)"
+],
+[
+"RH 1",
+"Betel leaf (tāmbūla)"
+],
+[
+"LH 1",
+"Water pot (kuṇḍī)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgamekhalā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 76,
+"name": "Anaṅgamadanā",
+"quote": "Limitless delight",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": "1,000-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 2",
+"Lotus (padma)"
+],
+[
+"LH 2",
+"Lotus (padma)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgamadanā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 77,
+"name": "Anaṅgamadanāturā",
+"quote": "Limitless power of desire",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 2",
+"Lotus (padma)"
+],
+[
+"LH 2",
+"Lotus (padma)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgamadanāturā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 78,
+"name": "Anaṅgarekhā",
+"quote": "Limitless lines (or measure)",
+"color": "Blue",
+"heads": 1,
+"hands": 6,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 3",
+"Banana (kadalīphala)"
+],
+[
+"LH 3",
+"Sugarcane (ikṣu)"
+],
+[
+"RH 2",
+"Rice sprig (śālī)"
+],
+[
+"LH 2",
+"Lotus (ambuja)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgarekhā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 79,
+"name": "Anaṅgaveginī",
+"quote": "Limitless energy",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 2",
+"Sword (khaḍga)"
+],
+[
+"LH 2",
+"Shield (kheṭa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgaveginī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 80,
+"name": "Anaṅgāṅkuśā",
+"quote": "Limitless desire for union",
+"color": "Blue",
+"heads": 1,
+"hands": 8,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 4",
+"Cakra"
+],
+[
+"LH 4",
+"Conch (śaṅkha)"
+],
+[
+"RH 3",
+"Arrow (bāṇa)"
+],
+[
+"LH 3",
+"Bow (dhanus)"
+],
+[
+"RH 2",
+"Trident (śūla)"
+],
+[
+"LH 2",
+"Skull bowl (kapālaka)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgāṅkuśā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 3,
+"grp": "",
+"page": 81,
+"name": "Anaṅgamālinī",
+"quote": "Limitless garlands of union",
+"color": "Blue",
+"heads": 1,
+"hands": 8,
+"seat": "8-petalled lotus",
+"cover": "Three-headed snake",
+"attrs": [
+[
+"RH 4",
+"Cakra"
+],
+[
+"LH 4",
+"Conch (śaṅkha)"
+],
+[
+"RH 3",
+"Noose (pāśa)"
+],
+[
+"LH 3",
+"Goad (aṅkuśa)"
+],
+[
+"RH 2",
+"Sword (khaḍga)"
+],
+[
+"LH 2",
+"Shield (kheṭaka)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ sauḥ anaṅgamālinī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 86,
+"name": "Sarvasaṅkṣobhiṇī",
+"quote": "Agitating Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Sword (khaḍga)"
+],
+[
+"LH",
+"Shield (carman)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvasaṅkṣobhiṇī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 87,
+"name": "Sarvavidrāviṇī",
+"quote": "Liquefying Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Vīṇā"
+],
+[
+"LH",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvavidrāviṇī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 88,
+"name": "Sarvākarṣiṇī",
+"quote": "Attracting Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Arrow (bāṇa)"
+],
+[
+"LH",
+"Bow (cāpa)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvākarṣiṇī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 89,
+"name": "Sarvāhlādinī",
+"quote": "Pleasing Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Mace (gadā)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Axe (paraśu)"
+],
+[
+"LH 1",
+"Bell (ghaṇṭā)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvāhlādinī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 90,
+"name": "Sarvasammohinī",
+"quote": "Deluding Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 3,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Citron (mātuluṅga)"
+],
+[
+"LH 2",
+"Vessel (pānapātra)"
+],
+[
+"LH 1",
+"Bell (ghaṇṭā)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvasammohinī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 91,
+"name": "Sarvastambhinī",
+"quote": "Obstructing Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Blue lily (utpala)"
+],
+[
+"LH 2",
+"Ball of flowers (puṣpakanduka)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpaśara)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvastambhinī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 92,
+"name": "Sarvajṛmbhiṇī",
+"quote": "Expanding Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Śakti"
+],
+[
+"LH 2",
+"Vajra"
+],
+[
+"RH 1",
+"Cakra"
+],
+[
+"LH 1",
+"Spear (tomara)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvavaśaṅkarī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 93,
+"name": "Sarvavaśaṅkarī",
+"quote": "Controlling Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Collyrium (siddhikajjala or siddhāñjana)"
+],
+[
+"LH",
+"Skull (kapāla)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvavaśaṅkarī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 94,
+"name": "Sarvarañjanī",
+"quote": "Enjoying Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Sword (kṛpāṇaka)"
+],
+[
+"LH 2",
+"Shield (carman)"
+],
+[
+"RH 1",
+"Cin mudrā"
+],
+[
+"LH 1",
+"Lotus (kamala)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvarañjanī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 95,
+"name": "Sarvonmādinī",
+"quote": "Maddening Everyone and Everything",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Blue lily (utpala)"
+],
+[
+"LH",
+"Vessel (kapāla)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvonmādinī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 96,
+"name": "Sarvārthasādhikā",
+"quote": "All Prosperity",
+"color": "Blue",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Rosary (akṣamālā)"
+],
+[
+"LH",
+"Water pot (kamaṇḍalu)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvārthasādhikā śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 4,
+"grp": "",
+"page": 97,
+"name": "Sarvasampattipūraṇī",
+"quote": "All-Fulfilling Riches",
+"color": "Blue",
+"heads": 3,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Trident (triśūla)"
+],
+[
+"LH 2",
+"Drum (ḍamaru)"
+],
+[
+"RH 1",
+"Cakra"
+],
+[
+"LH 1",
+"Conch (śaṅkha)"
+]
+],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvasampattipūraṇī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": "This Devī also appears in the homa shala."
+},
+{
+"av": 4,
+"grp": "",
+"page": 98,
+"name": "Sarvamantramayī",
+"quote": "All Mantras",
+"color": "Blue/White",
+"heads": 1,
+"hands": null,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvamantramayī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": "This Devī also appears in the homa shala."
+},
+{
+"av": 4,
+"grp": "",
+"page": 99,
+"name": "Sarvadvandvakṣayaṅkarī",
+"quote": "Elimination of all Dualities",
+"color": "Red/White",
+"heads": null,
+"hands": null,
+"seat": null,
+"cover": null,
+"attrs": [],
+"desc": null,
+"mantra": "haiṁ hklīṁ hsauḥ sarvadvandvakṣayaṅkarī śakti śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 103,
+"name": "Sarvasiddhipradā",
+"quote": "Giver of all Achievements",
+"color": "White",
+"heads": 1,
+"hands": 8,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 4",
+"Flower arrows (kusumamayaśara)"
+],
+[
+"LH 4",
+"Sugarcane bow (ikṣucāpa)"
+],
+[
+"RH 3",
+"White lily (kalhāra)"
+],
+[
+"LH 3",
+"Conch (śaṅkha)"
+],
+[
+"RH 2",
+"Citron (mātuluṅga)"
+],
+[
+"LH 2",
+"Red Lotus (padma)"
+],
+[
+"RH 1",
+"Golden tusk (hemaśṛṅga)"
+],
+[
+"LH 1",
+"Vessel of lunar nectar (himakiraṇa)"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvasiddhipradā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 104,
+"name": "Sarvasampatpradā",
+"quote": "Giver of all Wealth",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Citron (mātuluṅga)"
+],
+[
+"LH 2",
+"Wealth (dhana)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvasampatpradā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 105,
+"name": "Sarvapriyaṅkarī",
+"quote": "Giver of all That One Would Like To Have",
+"color": "White",
+"heads": 1,
+"hands": 5,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Flower arrows (puṣpaśara)"
+],
+[
+"LH 3",
+"Sugarcane bow (ikṣucāpa)"
+],
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvapriyaṅkarī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 106,
+"name": "Sarvamaṅgalakāriṇī",
+"quote": "Bringer of all Auspiciousness",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Rosary (akṣasrak)"
+],
+[
+"LH 2",
+"Flower (puṣpa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvamaṅgalakāriṇī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 107,
+"name": "Sarvakāmapradā",
+"quote": "Fulfiller of all Desires",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Rosary (akṣasrak)"
+],
+[
+"LH 2",
+"Book (pustaka)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvakāmapradā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 108,
+"name": "Sarvaduḥkhavimocanī",
+"quote": "Eliminator of all Misery",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Noose (pāśa)"
+],
+[
+"LH 2",
+"Goad (aṅkuśa)"
+],
+[
+"RH 1",
+"Pomegranate (dāḍimī-bīja-phala)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvaduḥkhavimocanī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 109,
+"name": "Sarvamṛtyupraśamanī",
+"quote": "Eliminator of all Accidental Death",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpabāṇa)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvamṛtyupraśamanī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 110,
+"name": "Sarvavighnanivāriṇī",
+"quote": "Eliminator of all Obstacles",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvavighnanivāriṇī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 111,
+"name": "Sarvāṅgasundarī",
+"quote": "Beautiful in all Parts of her Body",
+"color": "White",
+"heads": 1,
+"hands": 6,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Goad (aṅkuśa)"
+],
+[
+"LH 3",
+"Noose (pāśa)"
+],
+[
+"RH 2",
+"Lotus (padma)"
+],
+[
+"LH 2",
+"Mace (gadā)"
+],
+[
+"RH 1",
+"Sword (khaḍga)"
+],
+[
+"LH 1",
+"Cup made of gems (ratnapātra)"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvāṅgasundarī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 5,
+"grp": "",
+"page": 112,
+"name": "Sarvasaubhāgyadāyinī",
+"quote": "Provider of all Unions",
+"color": "White",
+"heads": 1,
+"hands": 6,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 3",
+"Noose (pāśa)"
+],
+[
+"LH 3",
+"Goad (sṛṇi)"
+],
+[
+"RH 2",
+"Lotus (paṅkaja)"
+],
+[
+"LH 2",
+"White lily (kalhāra)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpāyudha)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "hsaiṁ hsklīṁ hssauḥ sarvasaubhāgyadāyinī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 115,
+"name": "Sarvajñā",
+"quote": "Omniscient",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Rosary (akṣasūtra)"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvajñā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": "This Devī also appears at the top of the arc on the path"
+},
+{
+"av": 6,
+"grp": "",
+"page": 116,
+"name": "Sarvaśakti",
+"quote": "Omnipotent",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Noose (pāśa)"
+],
+[
+"LH",
+"Vessel (pātra)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvaśakti devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 117,
+"name": "Sarvaiśvaryapradāyinī",
+"quote": "Omniexpressive",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Trident (triśūla)"
+],
+[
+"LH 2",
+"Drum (ḍamaru)"
+],
+[
+"RH 1",
+"Sword (khaḍga)"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvaiśvaryapradāyinī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 118,
+"name": "Sarvajñānamayī",
+"quote": "Provider of Omniscient Bliss",
+"color": "White",
+"heads": 4,
+"hands": 8,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 4",
+"Goad (aṅkuśa)"
+],
+[
+"LH 4",
+"Noose (pāśa)"
+],
+[
+"RH 3",
+"Sword (khaḍga)"
+],
+[
+"LH 3",
+"Flag (patāka)"
+],
+[
+"RH 2",
+"Śakti"
+],
+[
+"LH 2",
+"Lotus (padma)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvajñānamayī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 119,
+"name": "Sarvavyādhivināśinī",
+"quote": "Eliminator of all Maladies",
+"color": "White",
+"heads": 1,
+"hands": 3,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (sṛṇi)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvavyādhivināśinī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 120,
+"name": "Sarvādhārasvarūpā",
+"quote": "Supporter of all",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Varada mudrā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvādhārasvarūpā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 121,
+"name": "Sarvapāpaharā",
+"quote": "Eliminator of Sin",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Vīṇā"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvapāpaharā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 122,
+"name": "Sarvānandamayī",
+"quote": "Provider of all Happiness",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Lotus (padma)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Cakra"
+],
+[
+"LH 1",
+"Conch (śaṅkha)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvānandamayī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 123,
+"name": "Sarvarakṣāsvarūpiṇī",
+"quote": "Provider of all Protection",
+"color": "White",
+"heads": 1,
+"hands": 2,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH",
+"Goad (aṅkuśa)"
+],
+[
+"LH",
+"Vessel (pānapātra)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvarakṣāsvarūpiṇī devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 6,
+"grp": "",
+"page": 124,
+"name": "Sarvepsitaphalapradā",
+"quote": "Provider of all Fruits (Fulfilling Desires)",
+"color": "White",
+"heads": 1,
+"hands": 4,
+"seat": null,
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Cakra"
+],
+[
+"LH 2",
+"Conch (śaṅkha)"
+],
+[
+"RH 1",
+"Abhaya mudrā"
+],
+[
+"LH 1",
+"Mace (gadā)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ klīṁ bleṁ sarvepsitaphalapradā devī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 127,
+"name": "Vaśinī",
+"quote": "Control",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · aṁ āṁ … aḥ aḥṁ rblūṁ vaśinī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 128,
+"name": "Kāmeśvarī",
+"quote": "Expression",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · kaṁ khaṁ gaṁ ghaṁ ṅaṁ klhrīṁ kāmeśvarī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 129,
+"name": "Modinī",
+"quote": "Pleasure",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · caṁ chaṁ jaṁ jhaṁ ñaṁ nblīṁ modinī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 130,
+"name": "Vimalā",
+"quote": "Purity",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · ṭaṁ ṭhaṁ ḍaṁ ḍhaṁ ṇaṁ ylūṁ vimalā vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 131,
+"name": "Aruṇā",
+"quote": "Passion",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · taṁ thaṁ daṁ dhaṁ naṁ jmrīṁ aruṇā vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 132,
+"name": "Jayinī",
+"quote": "Victory",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · paṁ phaṁ baṁ bhaṁ maṁ hslvyūṁ jayinī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 133,
+"name": "Sarveśvarī",
+"quote": "Full Control",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · yaṁ raṁ laṁ vaṁ jhmryūṁ sarveśvarī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 7,
+"grp": "",
+"page": 134,
+"name": "Kaulinī",
+"quote": "Full Enjoyment",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Arrow (bāṇa)"
+],
+[
+"LH 2",
+"Bow (kārmuka)"
+],
+[
+"RH 1",
+"Vīṇā"
+],
+[
+"LH 1",
+"Book (pustaka)"
+]
+],
+"desc": null,
+"mantra": "hrīṁ śrīṁ sauḥ · śaṁ ṣaṁ saṁ haṁ laṁ kṣaṁ kṣmrīṁ kaulinī vāgdevatāyai śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 8,
+"grp": "",
+"page": 137,
+"name": "Mahākāmeśvarī",
+"quote": "The Mistress of All Desires: the thrust of the Divine, desiring to see Itself in many forms",
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "8-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpabāṇa)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "hsraiṁ hsrklīṁ hsrsauḥ ka e ī la hrīṁ vāmā rajo guṇa icchā śakti kāmeśvarī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 8,
+"grp": "",
+"page": 138,
+"name": "Mahāvajreśvarī",
+"quote": "The Mistress with the ability to contain the Cosmos in indestructible seed form",
+"color": null,
+"heads": 1,
+"hands": 8,
+"seat": "12-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"RH 4",
+"Drum (ḍamaru)"
+],
+[
+"LH 3",
+"Noose (pāśa)"
+],
+[
+"RH 3",
+"Sword (khaḍga)"
+],
+[
+"LH 2",
+"Skull bowl (kapāla)"
+],
+[
+"RH 2",
+"Mace (gadā)"
+],
+[
+"LH 1",
+"Shield (kheṭa)"
+],
+[
+"RH 1",
+"Trident (triśūla)"
+],
+[
+"LH 4",
+"Trident (triśūla)"
+]
+],
+"desc": null,
+"mantra": "hsraiṁ hsrklīṁ hsrsauḥ ha sa ka ha la hrīṁ jyeṣṭhā satva guṇa jñānā śakti vajreśvarī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 8,
+"grp": "",
+"page": 139,
+"name": "Mahābhagamālinī",
+"quote": "The Mistress with the ability to express the infinite wealth of the Cosmos from the seed",
+"color": null,
+"heads": 1,
+"hands": 1,
+"seat": "16-petalled lotus",
+"cover": null,
+"attrs": [
+[
+"LH",
+"N/A"
+]
+],
+"desc": null,
+"mantra": "hsraiṁ hsrklīṁ hsrsauḥ sa ka la hrīṁ raudrī tamo guṇa kriyā śakti bhagamālinī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": null
+},
+{
+"av": 9,
+"grp": "",
+"page": 142,
+"name": "Śrī Śrī Mahābhaṭṭārikā",
+"quote": null,
+"color": null,
+"heads": 1,
+"hands": 4,
+"seat": "Śiva",
+"cover": null,
+"attrs": [
+[
+"RH 2",
+"Goad (aṅkuśa)"
+],
+[
+"LH 2",
+"Noose (pāśa)"
+],
+[
+"RH 1",
+"Flower arrows (puṣpabāṇa)"
+],
+[
+"LH 1",
+"Sugarcane bow (ikṣucāpa)"
+]
+],
+"desc": null,
+"mantra": "“15” śrī śrī śrī sahasrākṣī rājarājeśvarī śrī pādukāṁ pūjayāmi tarpayāmi namaḥ",
+"note": "Brahmavidyā · Lalitā Mahātripurasundarī · Parā Bhaṭṭārikāmbā. “15” stands for the Pañcadaśī mantra, received from one’s Guru."
+}
+]

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Śrī Cakra</title>
+<meta name="description" content="Walk into the Śrī Cakra: a 3D Meru with all 98 Khaḍgamālā devīs of Devipuram, guided pūjā, Khaḍgamālā and a japa counter.">
+<meta name="theme-color" content="#17060a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Śrī Cakra">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif+Display:wght@500;600&display=swap">
+<style>
+/* VOICE: devotional, quiet and exact — a temple at night, gold catching lamplight.
+   IDEA: a pūjā manual bound to a golden Meru; the yantra itself is the home screen.
+   PICTURE: the real 3D Meru from the user's STL fills the first screen; tapping a level lights it.
+   COLOUR and TYPE: kumkum-black ground, temple gold, vermilion accent; Noto Serif Display titles, Noto Sans text (full IAST).
+   LAYOUT: phone-first stack — Meru, journey bar, enclosure card; two columns above 900px; tab bar at the foot. */
+:root{color-scheme:dark;--bg:#17060a;--bg2:#200810;--card:#2a0c14;--line:#4c1d26;--ink:#f7e9d3;--mute:#c9a98c;--gold:#e3b45c;--kum:#e5462c;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{font-family:"Noto Serif Display",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .35em;text-wrap:balance}
+h2{font-size:clamp(28px,6vw,40px)}h3{font-size:21px;margin-top:1.5em}h4{font-size:17px;color:var(--gold);margin:1.2em 0 .5em}
+p{margin:0 0 .9em}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;touch-action:manipulation}
+button:hover{border-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pri{background:var(--gold);border-color:var(--gold);color:#2b0a00;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.muted,.src{color:var(--mute)}.src{font-size:13px;margin-top:18px}
+.kick{color:var(--gold);font-size:14px;margin:0 0 6px}
+.en{font-family:"Noto Serif Display",Georgia,serif;font-size:20px;color:var(--mute);font-style:italic}
+.note{border-left:2px solid var(--kum);padding:2px 0 2px 12px;color:var(--mute)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:baseline;gap:12px;padding:calc(var(--top) + 10px) max(4vw,16px) 10px;background:linear-gradient(var(--bg) 70%,transparent)}
+.top h1{font-size:22px;color:var(--gold);margin:0}.top p{margin:0;color:var(--mute);font-size:14px}
+main{padding-bottom:calc(76px + var(--bot))}
+.wrap{max-width:760px;margin:0 auto;padding:6px max(4vw,16px) 24px}
+.lede{font-size:17px;color:var(--mute)}
+/* Meru */
+#v-meru{display:grid}
+.stage{position:relative;height:min(58vh,560px);background:radial-gradient(60% 55% at 50% 45%,#4a1820 0%,var(--bg) 75%);touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:var(--mute);padding:20px}
+.load i{display:block;width:220px;height:3px;background:var(--line);border-radius:3px;margin:auto}.load b{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .2s}
+.panel{padding:0 max(4vw,16px) 24px}
+.journey{display:flex;gap:10px;align-items:center;margin:4px 0 18px;position:sticky;top:calc(var(--top) + 48px);z-index:3;background:var(--bg);padding:8px 0}
+.journey .jt{flex:1;text-align:left;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.journey .jt small{color:var(--gold);font-family:"Noto Sans",sans-serif;font-size:13px;margin-right:6px}
+.journey .nav{width:48px;padding:0;font-size:22px;flex:none}
+.dots{display:flex;gap:5px;justify-content:center;margin:-8px 0 14px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--gold)}
+@media(min-width:900px){#v-meru{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.stage{position:sticky;top:60px;height:calc(100vh - 140px)}.panel{max-height:calc(100vh - 140px);overflow:auto;padding-top:8px}.journey{top:0}}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:14px 0;padding:14px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+dl.facts dt{color:var(--mute);font-size:14px}dl.facts dd{margin:0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;border:1px solid #fff4}
+ul.devis{list-style:none;padding:0;margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.dv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:14px;padding:10px 14px;min-height:56px}
+.dv i{flex:none;width:14px;height:14px;border-radius:50%;border:1px solid #fff5}
+.dv span{display:grid}.dv small{color:var(--mute);font-size:13px;line-height:1.35}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:20;display:grid;align-items:end;justify-items:center}
+.scrim{position:absolute;inset:0;background:#0009}
+.card{position:relative;width:min(680px,100%);max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:22px max(4vw,18px) calc(24px + var(--bot));animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.x{position:sticky;top:0;float:right;width:44px;padding:0;font-size:22px;z-index:1}
+.mantra{font-family:"Noto Serif Display",Georgia,serif;font-size:20px;color:var(--gold);line-height:1.4}
+ul.hold{list-style:none;padding:0;margin:0;display:grid;gap:4px}ul.hold li{display:flex;gap:12px}ul.hold span{color:var(--mute);width:4.6em;flex:none;font-size:14px;padding-top:2px}
+/* Khadgamala */
+.khs{border-top:1px solid var(--line);padding:6px 0 10px}
+.khs h3{font-size:19px;margin-top:.9em}.link{border:0;background:none;padding:0;min-height:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-family:"Noto Serif Display",Georgia,serif;font-size:17px;padding:0 14px}
+.chip[data-dv]{border-color:#7a4a2a}.close{color:var(--gold);font-style:italic;margin-top:10px}
+.opening{margin:12px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px}.opening summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
+.verse{white-space:pre-line;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;line-height:1.5}
+/* reader */
+.reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto 1fr auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 10px) max(4vw,16px) calc(14px + var(--bot))}
+.rtop{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}.rtop button{width:44px;padding:0;font-size:22px}
+.rtap{border:0;background:none;border-radius:20px;display:grid;align-content:center;gap:18px;text-align:center;padding:10px}
+#rbig{font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(34px,9vw,64px);line-height:1.1;overflow-wrap:anywhere}
+#rsub{color:var(--mute);font-size:18px;max-width:34em;margin:auto;line-height:1.45}
+.rbar{height:3px;background:var(--line);border-radius:3px;margin:8px 0}.rbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
+/* puja */
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;border-top:1px solid var(--line);padding:16px 0}
+ol.steps li.done h3{color:var(--mute)}ol.steps li.done h3::after{content:" ✓";color:var(--gold)}
+.sh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.sh h3{margin:0 0 .4em}.sh h3::before{content:counter(s) ". ";color:var(--gold)}
+.chk{flex:none;font-size:14px;min-height:40px}.chk[aria-pressed=true]{background:var(--gold);color:#2b0a00}
+/* japa */
+.japa{max-width:520px;margin:0 auto;padding:4px max(4vw,16px) 24px;display:grid;gap:12px}
+.msel{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+select,input[type=number],input[type=search],input[type=text]{width:100%;min-height:48px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{padding:0 6px;font-size:14px}.seg [aria-pressed=true]{background:var(--gold);color:#2b0a00;border-color:var(--gold);font-weight:600}
+.jopt label{display:flex;gap:10px;align-items:center;white-space:nowrap}.jopt input{max-width:140px}
+.jtap{position:relative;width:min(330px,82vw);aspect-ratio:1;margin:6px auto;border-radius:50%;padding:0;background:radial-gradient(circle,#3a121a 0 52%,transparent 53%);border:0;user-select:none}
+.jtap:active{transform:scale(.985)}
+#ring{position:absolute;inset:0;width:100%;height:100%}#ring .b{fill:var(--line)}#ring .b.on{fill:var(--gold)}#ring .m{fill:var(--kum)}
+.jc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.jc b{font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(56px,18vw,84px);line-height:1;font-weight:500}.jc small{color:var(--mute);font-size:14px;margin-top:6px}
+.jmt{text-align:center;font-family:"Noto Serif Display",Georgia,serif;font-size:19px;color:var(--gold);margin:0}
+.tog{display:flex;gap:18px;justify-content:center;color:var(--mute)}.tog label{display:flex;gap:8px;align-items:center;min-height:44px}.tog input{width:20px;height:20px;accent-color:var(--gold)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:90px;align-items:end;margin:8px 0 14px}
+.week div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center;font-size:13px;color:var(--mute)}.week i{align-self:end;background:var(--gold);border-radius:4px 4px 0 0;min-height:2px}
+ul.hlist{list-style:none;padding:0;margin:0}ul.hlist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:8px 0;border-top:1px solid var(--line)}ul.hlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}ul.hlist small{color:var(--mute);grid-column:1/-1;font-size:13px}
+/* learn */
+.today{background:linear-gradient(135deg,#3b1219,var(--bg2));border:1px solid #7a4a2a;border-radius:18px;padding:18px;margin:6px 0 10px}
+details.mv{border-top:1px solid var(--line)}details.mv summary{display:grid;min-height:56px;align-content:center;cursor:pointer;padding:6px 0}details.mv summary small{color:var(--mute)}details.mv[open]{padding-bottom:10px}
+ol.nity{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+ol.nity li{display:grid;padding:8px 12px;background:var(--bg2);border-radius:12px;border:1px solid var(--line)}ol.nity li.on{border-color:var(--gold)}ol.nity small{color:var(--mute);font-size:13px}
+blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);background:var(--bg2);border-radius:0 12px 12px 0}blockquote p{font-family:"Noto Serif Display",Georgia,serif;font-size:18px;margin:0 0 6px}cite{color:var(--mute);font-size:13px;font-style:normal}
+/* tabs, toast */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#12050899;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:var(--bot)}
+.tabs a{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;color:var(--mute);text-decoration:none;font-size:12px;min-height:58px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.tabs a[aria-current=page]{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:calc(84px + var(--bot));transform:translate(-50%,20px);background:var(--gold);color:#2b0a00;padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><h1>Śrī Cakra</h1><p id="sub">The nine enclosures</p></header>
+<main>
+  <section id="v-meru" class="view">
+    <div class="stage" id="stage">
+      <div class="load" id="load"><span id="loadtxt">Bringing the Meru…</span><i><b id="bar"></b></i></div>
+      <p class="hint">Drag to turn · pinch to zoom · tap a level</p>
+    </div>
+    <div class="panel">
+      <div class="journey"><button class="nav" id="prev" aria-label="Move outward">‹</button><button class="jt" id="jt">Begin at the outer gate</button><button class="nav" id="next" aria-label="Move inward">›</button></div>
+      <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="avInfo"><p class="muted">Loading the devīs…</p></div>
+    </div>
+  </section>
+
+  <section id="v-khadgamala" class="view" hidden>
+    <div class="wrap">
+      <h2>Devī Khaḍgamālā</h2>
+      <p class="lede">The “garland of the sword”: every devī of the Śrī Cakra named in one breath, from the six limbs to the bindu. Gold-edged names are enshrined in the Devipuram Meru — tap one to meet her.</p>
+      <div class="row"><button class="pri" data-recite>Recite with the guide</button><span id="khCount" class="muted"></span></div>
+      <div id="khText"></div>
+    </div>
+  </section>
+
+  <section id="v-puja" class="view" hidden>
+    <div class="wrap">
+      <h2>Śrī Cakra Pūjā</h2>
+      <p class="lede">A simple devotional sequence you can follow at your own altar. The full Navāvaraṇa pūjā, with its nyāsas and mudrās, is learned from a Guru.</p>
+      <div class="row"><span id="pujaProg" class="muted"></span><button id="pujaReset">Start fresh</button></div>
+      <ol id="pujaList" class="steps"></ol>
+    </div>
+  </section>
+
+  <section id="v-japa" class="view" hidden>
+    <div class="japa">
+      <label class="msel"><span>Mantra</span><select id="jm"></select></label>
+      <div id="jadd"></div>
+      <div class="seg" id="jmode" role="group" aria-label="Counting mode"><button data-mode="mala">Mālā</button><button data-mode="target">Count to</button><button data-mode="timer">Timer</button><button data-mode="free">Free</button></div>
+      <div class="jopt" id="jopt"></div>
+      <button id="jtap" class="jtap" aria-label="Count one repetition"><svg id="ring" viewBox="0 0 300 300" aria-hidden="true"></svg><span class="jc"><b id="jn">0</b><small id="js">Tap the mālā</small></span></button>
+      <p class="jmt" id="jmt"></p>
+      <div class="row" style="justify-content:center"><button id="jundo">Undo</button><button id="jreset">Reset</button><button id="jsave" class="pri">Save session</button></div>
+      <div class="tog"><label><input type="checkbox" id="jsound"> Bell</label><label><input type="checkbox" id="jhap"> Vibrate</label></div>
+      <h3>Your practice</h3><div id="jhist"></div>
+    </div>
+  </section>
+
+  <section id="v-learn" class="view" hidden>
+    <div class="wrap">
+      <div id="today" class="today"></div>
+      <h3>Daśa Mahāvidyā — the ten wisdom goddesses</h3><div id="mv"></div>
+      <h3>The sixteen Nityās</h3><p class="muted">Fifteen Nityās sit on the sides of the central triangle, one for each lunar day, waxing forward and waning back.</p><ol id="nity" class="nity"></ol>
+      <h3>All devīs of the Meru</h3><input id="q" type="search" placeholder="Search a name, colour, seat or weapon" aria-label="Search devīs"><ul id="all" class="devis" style="margin-top:10px"></ul>
+      <h3>From Guruji’s teaching</h3><div id="teach"></div>
+      <p class="src">Devī iconography, placements and mantras: <i>Khaḍgamālā Devīs of Devipuram</i> (Tripura Tallikā, 2026), documenting the Śrī Meru Nilayam built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī. Mahāvidyā and pūjā texts are traditional. 3D model: your Śrī Cakra Meru.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#meru"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18z"/><path d="M12 20 7.5 11h9z"/></svg>Meru</a>
+  <a href="#khadgamala"><svg viewBox="0 0 24 24"><path d="M12 2v15M9 17h6M12 17v5M10.5 4.5 12 2l1.5 2.5"/></svg>Khaḍgamālā</a>
+  <a href="#puja"><svg viewBox="0 0 24 24"><path d="M12 4c2 3 2 5 0 7-2-2-2-4 0-7zM4 14h16c-1 4-4 6-8 6s-7-2-8-6z"/></svg>Pūjā</a>
+  <a href="#japa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.6"/></svg>Japa</a>
+  <a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 20c-4-4-8-5-8-10a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 5-4 6-8 10z"/></svg>Learn</a>
+</nav>
+
+<div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="card" role="dialog" aria-modal="true" aria-label="Details"><button class="x" data-close aria-label="Close">×</button><div id="sheetBody"></div></div></div>
+
+<div id="reader" class="reader" hidden>
+  <div class="rtop"><span id="rh"></span><button data-rclose aria-label="Close">×</button></div>
+  <button id="rtap" class="rtap" aria-label="Next"><span id="rbig"></span><span id="rsub"></span></button>
+  <div class="rbar"><i id="rprog"></i></div>
+  <div class="row" style="justify-content:space-between;margin:6px 0 0"><button id="rback">Back</button><span id="rpos" class="muted"></span><button id="rauto">Auto: off</button></div>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

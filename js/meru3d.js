@@ -1,0 +1,114 @@
+// Interactive 3D Śrī Meru: loads assets/meru.bin (see tools/convert_stl.py), one mesh per region.
+// Regions 0–8 = āvaraṇa 1–9, region 9 = the three circles.
+import * as THREE from 'three';   // three@0.170.0 via the import map in index.html
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const GOLD = new THREE.Color(0xe0b25a), DIM = new THREE.Color(0x4f3922), HOT = new THREE.Color(0xffd27a);
+// camera focus per region: target height (scene units), distance, elevation (deg)
+const VIEW = [[.05, 3.1, 48], [.13, 2.45, 52], [.2, 2.05, 55], [.3, 1.65, 58], [.37, 1.35, 61], [.43, 1.08, 63], [.5, .85, 65], [.56, .66, 67], [.62, .5, 70], [.07, 2.8, 50]];
+
+async function fetchBin(url, onProgress) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const total = +res.headers.get('content-length') || 0, reader = res.body?.getReader();
+  if (!reader) return res.arrayBuffer();
+  const parts = []; let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length; onProgress?.(got, total);
+  }
+  const out = new Uint8Array(got); let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out.buffer;
+}
+
+function parse(buf) {
+  const dv = new DataView(buf);
+  if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'MERU') throw new Error('Bad model file');
+  const nreg = dv.getUint32(4, true), lo = [8, 12, 16].map((o) => dv.getFloat32(o, true)), S = dv.getFloat32(20, true);
+  let o = 28; const cnt = [];
+  for (let k = 0; k < nreg; k++, o += 8) cnt.push([dv.getUint32(o, true), dv.getUint32(o + 4, true)]);
+  const pad = (x) => (x + 3) & ~3;
+  return cnt.map(([nv, ni]) => {
+    const pos = new Uint16Array(buf, o, nv * 3); o += pad(nv * 6);
+    const nor = new Int8Array(buf, o, nv * 3); o += pad(nv * 3);
+    const big = nv >= 65536, idx = big ? new Uint32Array(buf, o, ni) : new Uint16Array(buf, o, ni); o += pad(ni * (big ? 4 : 2));
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(pos, 3, true));
+    g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    return { g, lo, S };
+  });
+}
+
+export async function createMeru(host, { onPick, onProgress } = {}) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  host.prepend(renderer.domElement);
+  const scene = new THREE.Scene(), pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const sun = new THREE.DirectionalLight(0xfff0d0, 1.4); sun.position.set(2, 4, 1.5);
+  scene.add(sun, new THREE.HemisphereLight(0xffe1b0, 0x3a0c16, 0.5));
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.02, 40);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: .35, maxDistance: 6, maxPolarAngle: Math.PI * .47, autoRotate: true, autoRotateSpeed: .5 });
+  controls.target.set(0, .1, 0); camera.position.set(0, 2.3, 2.1).multiplyScalar(host.clientWidth < host.clientHeight * 1.1 ? 1.25 : 1);
+  controls.addEventListener('start', () => { controls.autoRotate = false; fly = null; });
+
+  const parts = parse(await fetchBin(new URL('../assets/meru.bin', import.meta.url), onProgress));
+  const root = new THREE.Group(); root.scale.setScalar(.01); scene.add(root);
+  const meshes = parts.map(({ g, lo, S }, k) => {
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: GOLD, metalness: .9, roughness: .3, emissive: 0xff7a00, emissiveIntensity: 0 }));
+    m.scale.setScalar(S); m.position.set(...lo); m.userData.region = k; root.add(m);
+    return m;
+  });
+
+  let sel = null, fly = null;
+  function select(k, move = true) {
+    sel = k;
+    meshes.forEach((m, i) => { const on = k == null || i === k; m.material.color.copy(k == null ? GOLD : on ? HOT : DIM); m.material.envMapIntensity = k == null ? 1 : on ? 1.25 : .3; m.material.emissiveIntensity = 0; });
+    if (k == null || !move) return;
+    const [ty, d0, el] = VIEW[k], d = d0 * (camera.aspect < 1 ? 1.25 : 1), az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
+    const t = new THREE.Vector3(0, ty, 0), e = el * Math.PI / 180;
+    fly = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt: t,
+      tp: t.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d)) };
+    controls.autoRotate = false;
+  }
+
+  // tap (not drag) picks a region
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+  renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY, performance.now()]; });
+  renderer.domElement.addEventListener('pointerup', (e) => {
+    if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8 || performance.now() - down[2] > 600) return;
+    const r = renderer.domElement.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(meshes, false)[0];
+    if (hit) onPick?.(hit.object.userData.region);
+  });
+
+  const resize = () => {
+    const w = host.clientWidth, h = host.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
+    camera.fov = w < h ? 44 : 32; camera.updateProjectionMatrix();
+  };
+  new ResizeObserver(resize).observe(host); resize();
+
+  const ease = (x) => x < .5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+  renderer.setAnimationLoop((now) => {
+    if (!host.offsetParent) return;                       // view hidden: skip work
+    if (fly) {
+      const p = Math.min(1, (now - fly.t0) / 900), q = ease(p);
+      controls.target.lerpVectors(fly.ft, fly.tt, q); camera.position.lerpVectors(fly.fp, fly.tp, q);
+      if (p === 1) fly = null;
+    }
+    if (sel != null) meshes[sel].material.emissiveIntensity = .26 + .16 * Math.sin(now / 320);
+    controls.update(); renderer.render(scene, camera);
+  });
+  return { select, resize };
+}
