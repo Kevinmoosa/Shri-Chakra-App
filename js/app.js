@@ -1,4 +1,5 @@
 import { AV, CIRCLES, GRP, KH, OPEN, NITYA, TITHI, MV, PRESETS, PUJA, TEACH } from './content.js';
+import { deva } from './deva.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
@@ -16,9 +17,9 @@ let DEVIS = [];
 const byAv = (av, grp) => DEVIS.filter((d) => d.av === av && (!grp || d.grp === grp));
 
 /* ---------- routing ---------- */
-const VIEWS = { meru: 'The nine enclosures', khadgamala: 'Garland of names', puja: 'Guided worship', japa: 'Mantra counter', learn: 'Devīs & teachings' };
+const VIEWS = { khadgamala: 'Garland of names', meru: 'The nine enclosures', puja: 'Guided worship', japa: 'Mantra counter', learn: 'Devīs & teachings' };
 function route() {
-  const v = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'meru';
+  const v = location.hash.slice(1) in VIEWS ? location.hash.slice(1) : 'khadgamala';
   $$('.view').forEach((s) => (s.hidden = s.id !== 'v-' + v));
   $$('.tabs a').forEach((a) => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
   $('#sub').textContent = VIEWS[v];
@@ -40,15 +41,15 @@ function initMeru() {
         $('#loadtxt').textContent = `Bringing the Meru… ${(got / 1048576).toFixed(1)}${total ? ' of ' + (total / 1048576).toFixed(1) : ''} MB`;
       },
     }))
-    .then((m) => { meru = m; $('#load').hidden = true; if (R?.meru) follow(); else if (cur != null) m.select(cur); })
-    .catch((e) => { meruErr = true; stageHome.prepend(stage); $('#load').innerHTML = `<span>The 3D Meru could not start here (${esc(e.message)}). Everything else works — use the arrows below to travel inward.</span>`; });
+    .then((m) => { meru = m; $('#load').hidden = true; if (R) follow(); else if (cur != null) m.select(cur); })
+    .catch((e) => { meruErr = true; stageHome.prepend(stage); if (R) rdraw(); $('#load').innerHTML = `<span>The 3D Meru could not start here (${esc(e.message)}). Everything else works — use the arrows below to travel inward.</span>`; });
   return meruP;
 }
 const introHTML = () => `<p class="kick">Śrī Meru · 9 enclosures · ${DEVIS.length} devīs</p><h2>Walk into the Śrī Cakra</h2>
   <p>This is your own Meru, built from its 3D model. Each level is one āvaraṇa — an enclosure of devīs — rising from the earth-square at the base to the bindu at the summit. Tap any petal, triangle or line to see which devī sits there, or begin at the outer gate and travel inward.</p>
   <div class="row"><button class="pri" data-begin>Begin at the outer gate</button></div>`;
 const facts = (a) => [['Form', a.shape], ['Yoginīs', `${a.yog} — ${a.yogEn}`], ['Cakreśvarī', a.cak], ['Siddhi', `${a.sid} — ${a.sidEn}`],
-  ['Mudrā', `${a.mudra} — ${a.mudraEn} · <i>${a.mb}</i>`], ['Bījas', `<i>${a.bija}</i>`], ['In her body', a.body]];
+  ['Mudrā', `${a.mudra} — ${a.mudraEn} · <i>${a.mb}</i>`], ['Bījas', `<span class="dev" lang="sa">${deva(a.bija)}</span> · <i>${a.bija}</i>`], ['In her body', a.body]];
 const devLi = (d) => `<li><button class="dv" data-dv="${d.i}"><i style="background:${swatch(d.color)}"></i><span><b>${esc(d.name)}</b><small>${esc(d.quote || 'The bindu')}</small></span></button></li>`;
 function avHTML(a) {
   const ds = byAv(a.n);
@@ -84,80 +85,132 @@ $('#prev').onclick = () => showAv(cur == null || cur === 9 ? 0 : Math.max(0, cur
 $('#next').onclick = () => showAv(cur == null ? 0 : cur === 9 ? 1 : Math.min(8, cur + 1));
 $('#jt').onclick = () => showAv(cur ?? 0);
 
+/* ---------- names, forms and details ---------- */
+const S = Object.assign({ learn: false, script: 'both', view: 'form' }, LS.get('khset', {}));   // Khaḍgamālā settings
+const ssave = () => LS.set('khset', S);
+const MET = new Set(LS.get('met', []));   // names met in Learn mode, as "section.item"
+// Sanskrit in the chosen script: Devanagari, IAST or both (give the parent class "nm" to stack them)
+const nm = (t) => S.script === 'iast' ? `<b>${esc(t)}</b>` : `<b class="dev" lang="sa">${esc(deva(t))}</b>${S.script === 'both' ? `<small>${esc(t)}</small>` : ''}`;
+const verse = (t, c = 'verse') => (S.script !== 'iast' ? `<p class="${c} dev" lang="sa">${esc(deva(t))}</p>` : '') + (S.script !== 'deva' ? `<p class="${c}">${esc(t)}</p>` : '');
+// her form from the book: the line drawing (gold on black, screen-blended) with the mūrti photograph inset.
+// Tiles come from one sprite per group (tools/extract_forms.py); percentages keep them right at any size.
+const tile = (f, [x, y], w, h) => `background-image:url(${f.src});background-size:${f.w / w * 100}% ${f.h / h * 100}%;background-position:${f.w > w ? x / (f.w - w) * 100 : 0}% ${f.h > h ? y / (f.h - h) * 100 : 0}%`;
+const formHTML = (d) => `<i class="fd" style="${tile(d.form, d.form.d, 480, 640)}"></i><i class="fp" style="${tile(d.form, d.form.p, 240, 240)}"></i>`;
+function detailsHTML(d) {
+  const g = byAv(d.av, d.grp), a = AV[d.av - 1];
+  const f = [['Place', `${a.name} Cakra${d.grp ? ' · ' + GRP[d.grp] : ''}${g.length > 1 ? ` — ${g.indexOf(d) + 1} of ${g.length}` : ''}`],
+    ['Colour', d.color], ['Seat', d.seat], ['Canopy', d.cover], ['Heads', d.heads], ['Arms', d.hands]].filter((x) => x[1]);
+  const hold = d.attrs.map(([h, it]) => `<li><span>${esc(h.replace('RH', 'Right').replace('LH', 'Left'))}</span>${esc(it)}</li>`).join('');
+  return `${d.desc ? `<p>${esc(d.desc)}</p>` : ''}
+    <dl class="facts">${f.map(([k, v]) => `<dt>${k}</dt><dd>${k === 'Colour' ? `<i class="sw" style="background:${swatch(v)}"></i>` : ''}${esc(v)}</dd>`).join('')}</dl>
+    ${hold ? `<h3>She holds</h3><ul class="hold">${hold}</ul>` : ''}
+    <h3>Mantra</h3>${verse(d.mantra, 'mantra')}${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}`;
+}
+
 /* ---------- devī sheet ---------- */
 function sheet(html) { $('#sheetBody').innerHTML = html; $('#sheet').hidden = false; document.body.classList.add('lock'); $('#sheet .card').scrollTop = 0; $('#sheet .x').focus(); }
 function closeSheet() { $('#sheet').hidden = true; document.body.classList.remove('lock'); }
 function openDevi(i) {
   const d = DEVIS[i], a = AV[d.av - 1];
   if (meru && marked !== d && cur === d.av - 1 && !$('#v-meru').hidden) spot(d);
-  const f = [['Colour', d.color], ['Seat', d.seat], ['Canopy', d.cover], ['Heads', d.heads], ['Arms', d.hands]].filter((x) => x[1]);
-  const hold = d.attrs.map(([h, it]) => `<li><span>${esc(h.replace('RH', 'Right').replace('LH', 'Left'))}</span>${esc(it)}</li>`).join('');
-  sheet(`<p class="kick">Āvaraṇa ${d.av} · ${a.name}${d.grp ? ' · ' + GRP[d.grp] : ''}</p><h2>${esc(d.name)}</h2>
-    ${d.quote ? `<p class="en">${esc(d.quote)}</p>` : ''}${d.desc ? `<p>${esc(d.desc)}</p>` : ''}
-    ${f.length ? `<dl class="facts">${f.map(([k, v]) => `<dt>${k}</dt><dd>${k === 'Colour' ? `<i class="sw" style="background:${swatch(v)}"></i>` : ''}${esc(v)}</dd>`).join('')}</dl>` : ''}
-    ${hold ? `<h3>She holds</h3><ul class="hold">${hold}</ul>` : ''}
-    <h3>Mantra</h3><p class="mantra">${esc(d.mantra)}</p>
+  sheet(`<p class="kick">Āvaraṇa ${d.av} · ${a.name}${d.grp ? ' · ' + GRP[d.grp] : ''}</p>
+    ${d.form ? `<div class="sform" data-ph title="Tap to see her mūrti"><div class="fbox">${formHTML(d)}</div></div>` : ''}
+    <h2 class="nm">${nm(d.name)}</h2>${d.quote ? `<p class="en">${esc(d.quote)}</p>` : ''}${detailsHTML(d)}
     <div class="row"><button data-copy="${esc(d.mantra)}">Copy</button><button data-chant="${esc(d.mantra)}">Chant this</button><button data-spot="${d.i}">Show on the Meru</button></div>
-    ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}
-    <p class="src">As enshrined in the Śrī Meru at Devipuram — <i>Khaḍgamālā Devīs of Devipuram</i>, p. ${d.page}.</p>`);
+    <p class="src">As enshrined in the Śrī Meru at Devipuram — <i>Khaḍgamālā Devīs of Devipuram</i>, p. ${d.page}; drawing by Dewa Parta.</p>`);
 }
 
-/* ---------- reader (Khaḍgamālā & arcana) ---------- */
+/* ---------- reader: the Khaḍgamālā, one lesson, or the arcana ---------- */
+// opts: make(learn) → items, learn, at (order to start from), save (remember the place for Continue), onDone.
+// An item: h header, big (IAST; shown in the chosen script), sub, dv devī, at āvaraṇa for the Meru,
+// key "section.item" (names met), o order (the same in both modes), more (Learn-mode html).
 let R = null;
-const PACE = [0, 4000, 2500, 1500], PACE_T = ['off', 'slow', 'steady', 'quick'];
-function reader(items, onDone) {
-  R = { items, i: 0, onDone, p: 0, t: null, meru: !meruErr };
-  if (R.meru) { $('#rmeru').append(stage); initMeru(); }
-  $('#reader').hidden = false; document.body.classList.add('lock'); rdraw(); $('#rtap').focus();
+const PACE = [0, 4000, 2500, 1500], PACE_T = ['off', 'slow', 'steady', 'quick'], PRE = new Set();
+function build(o) {
+  R.items = R.make(R.learn); R.items.forEach((x, j) => (x.o ??= j));
+  R.i = Math.max(0, R.items.findIndex((x) => x.o >= o)); R.f = -1;
+}
+function reader(opts) {
+  R = { p: 0, t: null, ...opts, learn: opts.learn ?? S.learn }; build(opts.at || 0);
+  if (!meruErr) { $('#rmeru').append(stage); initMeru(); }
+  $('#reader').hidden = false; document.body.classList.add('lock'); rdraw(); $('#rnext').focus();
 }
 function rdraw() {
-  const it = R.items[R.i];
-  $('#rh').textContent = it.h; $('#rbig').textContent = it.big; $('#rsub').textContent = it.sub || '';
+  const it = R.items[R.i], d = it.dv != null ? DEVIS[it.dv] : null, f = S.view === 'form' && d?.form ? d : null;
+  $('#reader').classList.toggle('learn', R.learn);
+  $('#rh').textContent = it.h;
+  const big = $('#rbig'); big.className = S.script === 'iast' ? '' : 'dev'; big.textContent = S.script === 'iast' ? it.big : deva(it.big);
+  $('#riast').textContent = S.script === 'both' ? it.big : '';
+  $('#rsub').textContent = it.sub || '';
+  $('#rmore').innerHTML = R.learn ? it.more || (d ? detailsHTML(d) : '') : '';
+  if (R.fd !== f) { R.fd = f; $('#rform').hidden = !f; if (f) $('#rform .fbox').innerHTML = formHTML(f); }
+  $('#rvis').hidden = !f && meruErr;
+  $('#rview').textContent = S.view === 'form' ? 'Meru' : 'Form'; $('#rview').style.visibility = d?.form ? '' : 'hidden';
+  $('#rlearn').setAttribute('aria-pressed', R.learn);
   $('#rprog').style.width = ((R.i + 1) / R.items.length * 100) + '%'; $('#rpos').textContent = `${R.i + 1} / ${R.items.length}`;
   $('#rauto').textContent = 'Auto: ' + PACE_T[R.p];
+  $('#rbody').scrollTop = 0;
+  if (R.learn && it.key && !MET.has(it.key)) { MET.add(it.key); LS.set('met', [...MET]); }
+  if (R.save) LS.set('khpos', it.o);
+  for (const x of R.items.slice(R.i, R.i + 4)) { const u = DEVIS[x.dv]?.form?.src; if (u && !PRE.has(u)) { PRE.add(u); new Image().src = u; } }
   follow();
 }
 // the Meru follows the recitation: each devī's seat, or the enclosure being sung
 function follow() {
-  if (!meru || !R?.meru || R.f === R.i) return;
+  if (!meru || !R || R.f === R.i) return;
   R.f = R.i; const it = R.items[R.i];
   if (it.dv != null) { const d = DEVIS[it.dv]; meru.select(d.av - 1, false); spot(d); }
   else meru.select(it.at ? it.at - 1 : null);
 }
 function rclose(done) {
   if (!R) return;
-  clearInterval(R.t); const f = done ? R.onDone : null; R = null;
+  clearInterval(R.t); const f = done ? R.onDone : null;
+  if (done && R.save) LS.set('khpos', 0);
+  R = null;
   $('#reader').hidden = true; document.body.classList.remove('lock');
   if (stage.parentNode !== stageHome) {
     stageHome.prepend(stage);
     if (cur != null) showAv(cur); else meru?.select(null);
   }
-  f?.();
+  renderKh(); f?.();
 }
 function rnext() { if (!R) return; if (R.i < R.items.length - 1) { R.i++; rdraw(); } else rclose(true); }
-$('#rtap').onclick = rnext;
+$('#rtap').onclick = rnext; $('#rnext').onclick = rnext;
 $('#rback').onclick = () => { if (R?.i > 0) { R.i--; rdraw(); } };
 $('#rauto').onclick = () => { clearInterval(R.t); R.p = (R.p + 1) % PACE.length; if (PACE[R.p]) R.t = setInterval(rnext, PACE[R.p]); rdraw(); };
+$('#rlearn').onclick = () => { clearInterval(R.t); R.p = 0; R.learn = S.learn = !R.learn; ssave(); build(R.items[R.i].o); rdraw(); };
+$('#rview').onclick = () => { S.view = S.view === 'form' ? 'meru' : 'form'; ssave(); rdraw(); };
 $('[data-rclose]').onclick = () => rclose(false);
 
-function khItems() {
-  const out = [];
-  KH.forEach((s) => {
-    const ds = s.av ? byAv(s.av, s.grp) : []; let j = 0;
+// the garland as reader items; in Learn mode each part is introduced first
+function khItems(learn, only) {
+  const out = []; let o = 0;
+  KH.forEach((s, si) => {
+    if (only != null && si !== only) return;
+    const ds = s.av ? byAv(s.av, s.grp) : [], at = s.at || s.av, a = !s.sa && s.av ? AV[s.av - 1] : null; let j = 0;
+    o++;
+    if (learn) out.push(a ? { h: s.t, big: `${a.name} Cakra`, sub: a.en, at, o, key: `${si}.i`,
+      more: `<p class="kick">Āvaraṇa ${a.n} of 9 · ${a.shape}</p><p>${a.text}</p>${a.extra ? `<p class="note">${a.extra}</p>` : ''}<dl class="facts">${facts(a).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` }
+      : { h: s.t, big: s.sa, sub: s.t, at, o, key: `${si}.i`, more: `<p>${s.d}</p>` });
     s.items.forEach((it, ii) => {
       const d = typeof it === 'string' ? ds[j++] : null;
       out.push({ h: s.t, big: typeof it === 'string' ? it : it[0], sub: d ? `${d.name} — ${d.quote || 'the bindu'}` : it[1],
-        dv: d?.i, at: s.climb ? Math.min(ii + 1, 9) : s.at || s.av });
+        dv: d?.i, at: s.climb ? Math.min(ii + 1, 9) : at, key: `${si}.${ii}`, o: ++o });
     });
-    if (s.close) out.push({ h: s.t, big: s.close, sub: 'Salutation to the Cakreśvarī and yoginīs of this enclosure', at: s.at || s.av });
+    if (s.close) out.push({ h: s.t, big: s.close, sub: 'Salutation to the Cakreśvarī and yoginīs of this enclosure', at, key: `${si}.c`, o: ++o });
   });
   return out;
 }
-function startKh() {
-  reader(khItems(), () => {
+function startKh(at) {
+  reader({ make: (l) => khItems(l), at, save: true, onDone: () => {
     const k = LS.get('kh', { t: 0, d: {} }), td = dayKey(); k.t++; k.d = { [td]: (k.d[td] || 0) + 1 }; LS.set('kh', k);
-    renderKhCount(); toast('Namaste namaste namaste namaḥ');
-  });
+    renderKh(); toast('Namaste namaste namaste namaḥ');
+  } });
+}
+function lesson(si) {
+  reader({ make: (l) => khItems(l, si), learn: true, onDone: () => sheet(`<p class="kick">Part ${si + 1} of ${KH.length} learned</p><h2>${KH[si].t}</h2>
+    <blockquote><p>${TEACH[5][0]}</p><cite>Guruji · ${TEACH[5][1]}</cite></blockquote>
+    <div class="row">${KH[si + 1] ? `<button class="pri" data-lesson="${si + 1}">Next: ${KH[si + 1].t}</button>` : ''}<button data-recite="0">Recite the whole garland</button></div>`) });
 }
 function renderKhCount() { const k = LS.get('kh', { t: 0, d: {} }); $('#khCount').textContent = k.t ? `Recited ${k.d[dayKey()] || 0}× today · ${k.t} in all` : ''; }
 function arcItems(only) {
@@ -171,16 +224,29 @@ function arcItems(only) {
   });
   return out;
 }
-function renderKh() {
-  $('#khText').innerHTML = `<details class="opening"><summary>Viniyoga · Dhyāna · Pañcapūjā</summary>${OPEN.map(([t, x]) => `<h4>${t}</h4><p class="verse">${x}</p>`).join('')}</details>` +
-    KH.map((s, si) => {
-      const ds = s.av ? byAv(s.av, s.grp) : []; let j = 0;
-      return `<section class="khs"><h3>${s.av ? `<button class="link" data-goto="${s.av - 1}">${s.t}</button>` : s.t}</h3><p class="chips">${s.items.map((it, ii) => {
-        const d = typeof it === 'string' ? ds[j++] : null;
-        return `<button class="chip" ${d ? `data-dv="${d.i}"` : `data-kh="${si}.${ii}"`}>${typeof it === 'string' ? it : it[0]}</button>`;
-      }).join('')}</p>${s.close ? `<p class="close">${s.close}</p>` : ''}</section>`;
-    }).join('');
+// home: begin or continue, the way to go through it, the script, then the garland part by part
+function renderGo() {
+  const pos = LS.get('khpos', 0), at = pos > 0 && khItems(false).find((x) => x.o >= pos);
+  $('#khGo').innerHTML = at ? `<button class="pri go" data-recite="${pos}">Continue<small>${esc(at.h)} · ${esc(S.script === 'iast' ? at.big : deva(at.big))}</small></button><button class="link" data-recite="0">or begin again from the start</button>`
+    : '<button class="pri go" data-recite="0">Begin the Khaḍgamālā</button>';
+  $$('#khMode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.learn === (S.learn ? '1' : '0')));
+  $('#khModeTxt').textContent = S.learn ? 'Slowly: each part is introduced first, and every devī shows her form, place, colour, seat, what she holds and her mantra.'
+    : 'One name at a time, with each devī’s form. Tap to go on, or set an automatic pace.';
+  $$('#khScript button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.script === S.script));
   renderKhCount();
+}
+function renderKh() {
+  renderGo();
+  $('#khText').innerHTML = `<details class="opening"><summary>Viniyoga · Dhyāna · Pañcapūjā</summary>${OPEN.map(([t, x]) => `<h4>${t}</h4>${verse(x)}`).join('')}</details>` +
+    KH.map((s, si) => {
+      const ds = s.av ? byAv(s.av, s.grp) : [], keys = s.items.map((_, ii) => `${si}.${ii}`).concat(s.close ? [`${si}.c`] : []);
+      const m = keys.filter((k) => MET.has(k)).length; let j = 0;
+      return `<section class="khs"><div class="khh"><h3>${s.t}</h3><button class="sm" data-lesson="${si}" aria-label="Learn: ${s.t}">${m === keys.length ? 'Learned ✓' : m ? `Learn · ${m}/${keys.length}` : 'Learn'}</button></div>
+        <p class="chips">${s.items.map((it, ii) => {
+          const d = typeof it === 'string' ? ds[j++] : null;
+          return `<button class="chip nm" ${d ? `data-dv="${d.i}"` : `data-kh="${si}.${ii}"`}>${nm(typeof it === 'string' ? it : it[0])}</button>`;
+        }).join('')}</p>${s.close ? `<p class="close nm">${nm(s.close)}</p>` : ''}</section>`;
+    }).join('');
 }
 
 /* ---------- pūjā ---------- */
@@ -311,25 +377,29 @@ function renderLearn() {
 
 /* ---------- one click handler for everything ---------- */
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('button,[data-close]'); if (!t) return;
+  const t = e.target.closest('button,[data-close],[data-ph]'); if (!t) return;
   const ds = t.dataset;
   if ('close' in ds) closeSheet();
+  else if ('ph' in ds) t.classList.toggle('ph');   // her mūrti photograph, large or small
   else if (ds.dv) openDevi(+ds.dv);
+  else if (ds.recite != null) { closeSheet(); startKh(+ds.recite); }
+  else if (ds.lesson) { closeSheet(); lesson(+ds.lesson); }
+  else if (ds.learn) { S.learn = ds.learn === '1'; ssave(); renderGo(); }
+  else if (ds.script) { S.script = ds.script; ssave(); renderKh(); }
   else if ('begin' in ds) showAv(0);
   else if (ds.spot) { const d = DEVIS[+ds.spot]; closeSheet(); rclose(false); location.hash = 'meru'; showAv(d.av - 1); initMeru().then(() => spot(d)); }
-  else if (ds.goto) { closeSheet(); rclose(false); location.hash = 'meru'; showAv(+ds.goto); }
-  else if (ds.arc) reader(arcItems(+ds.arc), () => toast(`Āvaraṇa ${ds.arc} offered`));
+  else if (ds.arc) reader({ make: () => arcItems(+ds.arc), onDone: () => toast(`Āvaraṇa ${ds.arc} offered`) });
   else if (ds.chant) {
     J.mantra = ds.chant; if (!PRESETS.includes(ds.chant)) J.custom = [ds.chant, ...J.custom.filter((x) => x !== ds.chant)].slice(0, 12);
     jsave(); closeSheet(); jreset(); renderJapa(); location.hash = 'japa';
   } else if (ds.copy) {
     try { navigator.clipboard.writeText(ds.copy).then(() => toast('Mantra copied'), () => toast('Copying is blocked here')); } catch { toast('Copying is blocked here'); }
-  } else if (ds.kh) { const [si, ii] = ds.kh.split('.').map(Number), it = KH[si].items[ii]; sheet(`<p class="kick">${KH[si].t}</p><h2>${it[0]}</h2><p class="en">${it[1]}</p>`); }
+  } else if (ds.kh) { const [si, ii] = ds.kh.split('.').map(Number), it = KH[si].items[ii]; sheet(`<p class="kick">${KH[si].t}</p><h2 class="nm">${nm(it[0])}</h2><p class="en">${it[1]}</p>`); }
   else if (ds.step) {
     const i = +ds.step, st = pujaState(), s = st.includes(i) ? st.filter((x) => x !== i) : [...st, i];
     LS.set('puja', { d: dayKey(), s }); renderPuja();
-  } else if (ds.act === 'arcana') reader(arcItems(), () => toast('Navāvaraṇa arcana complete'));
-  else if (ds.act === 'khadga' || 'recite' in ds) startKh();
+  } else if (ds.act === 'arcana') reader({ make: () => arcItems(), onDone: () => toast('Navāvaraṇa arcana complete') });
+  else if (ds.act === 'khadga') startKh(0);
   else if (ds.act === 'japa') location.hash = 'japa';
 });
 document.addEventListener('keydown', (e) => {
@@ -342,7 +412,7 @@ document.addEventListener('keydown', (e) => {
 addEventListener('hashchange', route);
 
 /* ---------- boot ---------- */
-buildRing(); renderJapa(); renderHist(); renderPuja(); route();
+buildRing(); renderJapa(); renderHist(); renderPuja(); renderGo(); route();
 fetch(new URL('../data/devis.json', import.meta.url))
   .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then((d) => {

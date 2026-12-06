@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Śrī Cakra</title>
-<meta name="description" content="Walk into the Śrī Cakra: a 3D Meru with all 98 Khaḍgamālā devīs of Devipuram, guided pūjā, Khaḍgamālā and a japa counter.">
+<meta name="description" content="Śrī Devī Khaḍgamālā in Devanagari and IAST, with the form of every devī of the Devipuram Meru; a 3D Śrī Meru, guided pūjā and a japa counter.">
 <meta name="theme-color" content="#17060a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -14,12 +14,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Śrī Cakra">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif+Display:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600&family=Noto+Serif+Display:wght@500;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap">
 <style>
 /* VOICE: devotional, quiet and exact — a temple at night, gold catching lamplight.
-   IDEA: a pūjā manual bound to a golden Meru; the yantra itself is the home screen.
-   PICTURE: the real 3D Meru from the user's STL fills the first screen; tapping a level lights it.
-   COLOUR and TYPE: kumkum-black ground, temple gold, vermilion accent; Noto Serif Display titles, Noto Sans text (full IAST).
+   IDEA: the Khaḍgamālā is the home: one tap to begin, each devī's form appearing as her name is sung.
+   PICTURE: the book's gold line drawing of each devī with her mūrti photograph; the real 3D Meru from the user's STL follows along.
+   COLOUR and TYPE: kumkum-black ground, temple gold, vermilion accent; Noto Serif Devanagari for Sanskrit, Noto Serif Display titles, Noto Sans text (full IAST).
    LAYOUT: phone-first stack — Meru, journey bar, enclosure card; two columns above 900px; tab bar at the foot. */
 :root{color-scheme:dark;--bg:#17060a;--bg2:#200810;--card:#2a0c14;--line:#4c1d26;--ink:#f7e9d3;--mute:#c9a98c;--gold:#e3b45c;--kum:#e5462c;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -44,6 +44,12 @@ button:hover{border-color:var(--gold)}
 main{padding-bottom:calc(76px + var(--bot))}
 .wrap{max-width:760px;margin:0 auto;padding:6px max(4vw,16px) 24px}
 .lede{font-size:17px;color:var(--mute)}
+.dev{font-family:"Noto Serif Devanagari","Noto Serif Display",serif;font-weight:500}
+.nm b{display:block;font-weight:inherit}.nm small{display:block;font:400 13px/1.35 "Noto Sans",sans-serif;color:var(--mute);margin-top:2px}h2.nm small{font-size:16px;margin-top:8px}
+.hero{text-align:center;padding:8px 0 4px}.hero h2{font-size:clamp(42px,12vw,68px);color:var(--gold);line-height:1.3;margin:0}.hero .en{margin:0 0 10px}
+#khGo{display:grid;justify-items:center;gap:2px;margin:16px 0 6px}.go{display:grid;place-content:center;gap:2px;width:min(440px,100%);min-height:70px;font-size:20px;border-radius:22px}.go small{font-size:14px;font-weight:400}
+.hero .seg{max-width:440px;margin:14px auto 6px}.hero .seg .dev{font-size:17px}
+.khh{display:flex;justify-content:space-between;align-items:center;gap:10px}.khh h3{margin:.9em 0 .5em}.sm{min-height:38px;padding:0 14px;font-size:14px;flex:none;color:var(--gold)}
 /* Meru */
 #v-meru{display:grid}
 .stage{position:relative;overflow:hidden;height:min(58vh,560px);background:radial-gradient(60% 55% at 50% 45%,#4a1820 0%,var(--bg) 75%);touch-action:none}
@@ -78,17 +84,30 @@ ul.hold{list-style:none;padding:0;margin:0;display:grid;gap:4px}ul.hold li{displ
 /* Khadgamala */
 .khs{border-top:1px solid var(--line);padding:6px 0 10px}
 .khs h3{font-size:19px;margin-top:.9em}.link{border:0;background:none;padding:0;min-height:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-family:"Noto Serif Display",Georgia,serif;font-size:17px;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-family:"Noto Serif Display",Georgia,serif;font-size:17px;padding:5px 15px;border-radius:18px;text-align:left}
 .chip[data-dv]{border-color:#7a4a2a}.close{color:var(--gold);font-style:italic;margin-top:10px}
 .opening{margin:12px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px}.opening summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
 .verse{white-space:pre-line;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;line-height:1.5}
 /* reader */
-.reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto auto 1fr auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 10px) max(4vw,16px) calc(14px + var(--bot))}
-.rtop{display:flex;justify-content:space-between;align-items:center;color:var(--gold)}.rtop button{width:44px;padding:0;font-size:22px}
-.rmeru{margin:0 calc(-1 * max(4vw,16px))}.rmeru .stage{position:relative;top:auto;height:min(40vh,420px);margin-top:6px}.rmeru .hint{display:none}.rmeru .tag{pointer-events:none}.rmeru .tag::after{content:none}
-.rtap{border:0;background:none;border-radius:20px;display:grid;align-content:center;gap:18px;text-align:center;padding:10px}
-#rbig{font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(34px,9vw,64px);line-height:1.1;overflow-wrap:anywhere}
-#rsub{color:var(--mute);font-size:18px;max-width:34em;margin:auto;line-height:1.45}
+.reader{position:fixed;inset:0;z-index:30;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:radial-gradient(70% 50% at 50% 45%,#3b1219,var(--bg));padding:calc(var(--top) + 8px) max(4vw,16px) calc(12px + var(--bot))}
+.rtop{display:flex;gap:8px;align-items:center;color:var(--gold)}.rtop span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rtop button{min-height:40px;padding:0 13px;font-size:14px;flex:none}.rtop [data-rclose]{width:44px;padding:0;font-size:22px}.rtop [aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b0a00;font-weight:600}
+.rvis{position:relative;height:min(44vh,460px);margin:6px calc(-1 * max(4vw,16px)) 0}.learn .rvis{height:min(32vh,340px)}
+.rmeru,.rform{position:absolute;inset:0}.rmeru .stage{position:absolute;inset:0;height:auto}.rmeru .hint{display:none}.rmeru .tag{pointer-events:none}.rmeru .tag::after{content:none}
+.rform{z-index:3}
+.rform,.sform{display:grid;place-items:center;padding:8px 0;isolation:isolate;cursor:zoom-in;background:radial-gradient(55% 60% at 50% 50%,#4a1820,var(--bg) 85%)}
+.sform{height:min(46vh,380px);margin:10px 0 14px;border-radius:16px;background:radial-gradient(55% 60% at 50% 50%,#4a1820,var(--card) 85%)}
+.fbox{position:relative;height:100%;aspect-ratio:3/4}
+.fd,.fp{position:absolute;background-repeat:no-repeat;transition:opacity .3s,width .3s,right .3s,bottom .3s}.fd{inset:0;mix-blend-mode:screen}
+.fp{right:-18%;bottom:0;width:40%;aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);box-shadow:0 6px 20px #000c}
+.ph .fp{right:0;bottom:12.5%;width:100%}.ph .fd{opacity:.15}
+.rbody{overflow:auto;overscroll-behavior:contain;margin:0 calc(-1 * max(4vw,16px));padding:0 max(4vw,16px)}.rbody>*{max-width:760px;margin-inline:auto}
+.rtap{display:grid;align-content:center;gap:10px;width:100%;min-height:100%;border:0;background:none;border-radius:20px;text-align:center;padding:12px 6px}.learn .rtap{min-height:0}
+#rbig{font-family:"Noto Serif Display",Georgia,serif;font-size:clamp(34px,9vw,64px);line-height:1.25;overflow-wrap:anywhere}#rbig.dev{font-family:"Noto Serif Devanagari","Noto Serif Display",serif}.learn #rbig{font-size:clamp(30px,7.5vw,48px)}
+#riast{font-family:"Noto Serif Display",Georgia,serif;font-size:20px;color:var(--gold)}#riast:empty{display:none}
+#rsub{color:var(--mute);font-size:17px;max-width:34em;margin:auto;line-height:1.45}
+.rmore{padding-bottom:12px}.rmore h3{font-size:19px;margin-top:1.1em}
+.rctl{flex-wrap:nowrap;justify-content:space-between;margin:6px 0 0}.rctl button{flex:none}#rback{width:52px;padding:0;font-size:22px}.learn #rauto{display:none}
 .rbar{height:3px;background:var(--line);border-radius:3px;margin:8px 0}.rbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
 /* puja */
 ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
@@ -100,7 +119,7 @@ ol.steps li.done h3{color:var(--mute)}ol.steps li.done h3::after{content:" ✓";
 .japa{max-width:520px;margin:0 auto;padding:4px max(4vw,16px) 24px;display:grid;gap:12px}
 .msel{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 select,input[type=number],input[type=search],input[type=text]{width:100%;min-height:48px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.seg button{padding:0 6px;font-size:14px}.seg [aria-pressed=true]{background:var(--gold);color:#2b0a00;border-color:var(--gold);font-weight:600}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}.seg button{padding:0 6px;font-size:14px}.seg [aria-pressed=true]{background:var(--gold);color:#2b0a00;border-color:var(--gold);font-weight:600}
 .jopt label{display:flex;gap:10px;align-items:center;white-space:nowrap}.jopt input{max-width:140px}
 .jtap{position:relative;width:min(330px,82vw);aspect-ratio:1;margin:6px auto;border-radius:50%;padding:0;background:radial-gradient(circle,#3a121a 0 52%,transparent 53%);border:0;user-select:none}
 .jtap:active{transform:scale(.985)}
@@ -131,7 +150,28 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 <body>
 <header class="top"><h1>Śrī Cakra</h1><p id="sub">The nine enclosures</p></header>
 <main>
-  <section id="v-meru" class="view">
+  <section id="v-khadgamala" class="view">
+    <div class="wrap">
+      <div class="hero">
+        <h2 class="dev" lang="sa">श्रीदेवी खड्गमाला</h2>
+        <p class="en">Śrī Devī Khaḍgamālā — the garland of the sword</p>
+        <p class="lede">Every devī of the Śrī Cakra, named one by one from the Devī’s own limbs to the bindu. Her form appears as her name is sung, and the Meru shows where she sits.</p>
+        <div id="khGo"><button class="pri go" data-recite="0">Begin the Khaḍgamālā</button></div>
+        <div class="seg" id="khMode" role="group" aria-label="How to go through it"><button data-learn="0">Recite</button><button data-learn="1">Learn slowly</button></div>
+        <p id="khModeTxt" class="muted"></p>
+        <div class="seg" id="khScript" role="group" aria-label="Script"><button data-script="deva" class="dev" lang="sa">देवनागरी</button><button data-script="both">Both</button><button data-script="iast">IAST</button></div>
+        <p id="khCount" class="muted"></p>
+      </div>
+      <blockquote><p>As you are reciting each name, a portion of Śrīcakra should spring up in your mind’s eye.</p><cite>Guruji</cite></blockquote>
+      <h3>The garland, part by part</h3>
+      <p class="muted">Tap a gold-edged name to meet her: her form, her place in the Meru, what she holds and her mantra. <b>Learn</b> takes one part slowly, and remembers the names you have met.</p>
+      <div id="khText"></div>
+      <p class="note">In the Śrī Vidyā lineage, reciting these mantras is traditionally received through dīkṣā from a qualified guru. Let this be a companion to that guidance: the book it follows gives its mantras for study and contemplation.</p>
+      <p class="src">Devī drawings by Dewa Parta (Dopers Project) and photographs of the mūrtis in the Śrī Meru Nilayam, Devipuram, from <i>Khaḍgamālā Devīs of Devipuram</i>, published open access by Tripurā Tallikā.</p>
+    </div>
+  </section>
+
+  <section id="v-meru" class="view" hidden>
     <div class="stage" id="stage">
       <div class="load" id="load"><span id="loadtxt">Bringing the Meru…</span><i><b id="bar"></b></i></div>
       <p class="hint">Drag to turn · pinch to zoom · tap a petal or triangle</p>
@@ -143,14 +183,6 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
     </div>
   </section>
 
-  <section id="v-khadgamala" class="view" hidden>
-    <div class="wrap">
-      <h2>Devī Khaḍgamālā</h2>
-      <p class="lede">The “garland of the sword”: every devī of the Śrī Cakra named in one breath, from the six limbs to the bindu. Gold-edged names are enshrined in the Devipuram Meru — tap one to meet her.</p>
-      <div class="row"><button class="pri" data-recite>Recite with the guide</button><span id="khCount" class="muted"></span></div>
-      <div id="khText"></div>
-    </div>
-  </section>
 
   <section id="v-puja" class="view" hidden>
     <div class="wrap">
@@ -182,14 +214,14 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
       <h3>The sixteen Nityās</h3><p class="muted">Fifteen Nityās sit on the sides of the central triangle, one for each lunar day, waxing forward and waning back.</p><ol id="nity" class="nity"></ol>
       <h3>All devīs of the Meru</h3><input id="q" type="search" placeholder="Search a name, colour, seat or weapon" aria-label="Search devīs"><ul id="all" class="devis" style="margin-top:10px"></ul>
       <h3>From Guruji’s teaching</h3><div id="teach"></div>
-      <p class="src">Devī iconography, placements and mantras: <i>Khaḍgamālā Devīs of Devipuram</i> (Tripura Tallikā, 2026), documenting the Śrī Meru Nilayam built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī. Mahāvidyā and pūjā texts are traditional. 3D model: your Śrī Cakra Meru.</p>
+      <p class="src">Devī iconography, placements, mantras, drawings (by Dewa Parta) and mūrti photographs: <i>Khaḍgamālā Devīs of Devipuram</i> (Tripurā Tallikā, 2026), documenting the Śrī Meru Nilayam built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī. Mahāvidyā and pūjā texts are traditional. 3D model: your Śrī Cakra Meru.</p>
     </div>
   </section>
 </main>
 
 <nav class="tabs" aria-label="Sections">
-  <a href="#meru"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18z"/><path d="M12 20 7.5 11h9z"/></svg>Meru</a>
   <a href="#khadgamala"><svg viewBox="0 0 24 24"><path d="M12 2v15M9 17h6M12 17v5M10.5 4.5 12 2l1.5 2.5"/></svg>Khaḍgamālā</a>
+  <a href="#meru"><svg viewBox="0 0 24 24"><path d="M12 3 3 20h18z"/><path d="M12 20 7.5 11h9z"/></svg>Meru</a>
   <a href="#puja"><svg viewBox="0 0 24 24"><path d="M12 4c2 3 2 5 0 7-2-2-2-4 0-7zM4 14h16c-1 4-4 6-8 6s-7-2-8-6z"/></svg>Pūjā</a>
   <a href="#japa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="1.6"/></svg>Japa</a>
   <a href="#learn"><svg viewBox="0 0 24 24"><path d="M12 20c-4-4-8-5-8-10a4 4 0 0 1 8 0 4 4 0 0 1 8 0c0 5-4 6-8 10z"/></svg>Learn</a>
@@ -198,11 +230,11 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
 <div id="sheet" class="sheet" hidden><div class="scrim" data-close></div><div class="card" role="dialog" aria-modal="true" aria-label="Details"><button class="x" data-close aria-label="Close">×</button><div id="sheetBody"></div></div></div>
 
 <div id="reader" class="reader" hidden>
-  <div class="rtop"><span id="rh"></span><button data-rclose aria-label="Close">×</button></div>
-  <div id="rmeru" class="rmeru"></div>
-  <button id="rtap" class="rtap" aria-label="Next"><span id="rbig"></span><span id="rsub"></span></button>
+  <div class="rtop"><span id="rh"></span><button id="rlearn" aria-pressed="false">Learn</button><button id="rview">Meru</button><button data-rclose aria-label="Close">×</button></div>
+  <div id="rvis" class="rvis"><div id="rmeru" class="rmeru"></div><div id="rform" class="rform" data-ph title="Tap to see her mūrti" hidden><div class="fbox"></div></div></div>
+  <div id="rbody" class="rbody"><button id="rtap" class="rtap" aria-label="Next"><span id="rbig"></span><span id="riast"></span><span id="rsub"></span></button><div id="rmore" class="rmore"></div></div>
   <div class="rbar"><i id="rprog"></i></div>
-  <div class="row" style="justify-content:space-between;margin:6px 0 0"><button id="rback">Back</button><span id="rpos" class="muted"></span><button id="rauto">Auto: off</button></div>
+  <div class="row rctl"><button id="rback" aria-label="Back">‹</button><span id="rpos" class="muted"></span><button id="rauto">Auto: off</button><button id="rnext" class="pri">Next ›</button></div>
 </div>
 <div id="toast" class="toast" role="status"></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
