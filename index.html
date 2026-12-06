@@ -46,8 +46,10 @@ main{padding-bottom:calc(76px + var(--bot))}
 .lede{font-size:17px;color:var(--mute)}
 /* Meru */
 #v-meru{display:grid}
-.stage{position:relative;height:min(58vh,560px);background:radial-gradient(60% 55% at 50% 45%,#4a1820 0%,var(--bg) 75%);touch-action:none}
+.stage{position:relative;overflow:hidden;height:min(58vh,560px);background:radial-gradient(60% 55% at 50% 45%,#4a1820 0%,var(--bg) 75%);touch-action:none}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tag{position:absolute;left:0;top:0;z-index:2;min-height:36px;padding:0 14px;background:#17060ae6;border-color:var(--kum);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 6px 18px #000a}.tag::after{content:' ›';color:var(--gold)}
+.dv.on{border-color:var(--kum);background:#3a1018}
 .hint{position:absolute;left:0;right:0;bottom:8px;margin:0;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
 .load{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;color:var(--mute);padding:20px}
 .load i{display:block;width:220px;height:3px;background:var(--line);border-radius:3px;margin:auto}.load b{display:block;height:100%;width:0;background:var(--gold);border-radius:3px;transition:width .2s}
@@ -131,7 +133,7 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
   <section id="v-meru" class="view">
     <div class="stage" id="stage">
       <div class="load" id="load"><span id="loadtxt">Bringing the Meru…</span><i><b id="bar"></b></i></div>
-      <p class="hint">Drag to turn · pinch to zoom · tap a level</p>
+      <p class="hint">Drag to turn · pinch to zoom · tap a petal or triangle</p>
     </div>
     <div class="panel">
       <div class="journey"><button class="nav" id="prev" aria-label="Move outward">‹</button><button class="jt" id="jt">Begin at the outer gate</button><button class="nav" id="next" aria-label="Move inward">›</button></div>

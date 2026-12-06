@@ -33,7 +33,7 @@ function initMeru() {
   if (meruP) return meruP;
   meruP = import('./meru3d.js')
     .then(({ createMeru }) => createMeru($('#stage'), {
-      onPick: showAv,
+      onPick: pickAt,
       onProgress: (got, total) => {
         $('#bar').style.width = (total ? Math.min(100, got / total * 100) : 60) + '%';
         $('#loadtxt').textContent = `Bringing the Meru… ${(got / 1048576).toFixed(1)}${total ? ' of ' + (total / 1048576).toFixed(1) : ''} MB`;
@@ -44,7 +44,7 @@ function initMeru() {
   return meruP;
 }
 const introHTML = () => `<p class="kick">Śrī Meru · 9 enclosures · ${DEVIS.length} devīs</p><h2>Walk into the Śrī Cakra</h2>
-  <p>This is your own Meru, built from its 3D model. Each level is one āvaraṇa — an enclosure of devīs — rising from the earth-square at the base to the bindu at the summit. Tap any level to meet who lives there, or begin at the outer gate and travel inward.</p>
+  <p>This is your own Meru, built from its 3D model. Each level is one āvaraṇa — an enclosure of devīs — rising from the earth-square at the base to the bindu at the summit. Tap any petal, triangle or line to see which devī sits there, or begin at the outer gate and travel inward.</p>
   <div class="row"><button class="pri" data-begin>Begin at the outer gate</button></div>`;
 const facts = (a) => [['Form', a.shape], ['Yoginīs', `${a.yog} — ${a.yogEn}`], ['Cakreśvarī', a.cak], ['Siddhi', `${a.sid} — ${a.sidEn}`],
   ['Mudrā', `${a.mudra} — ${a.mudraEn} · <i>${a.mb}</i>`], ['Bījas', `<i>${a.bija}</i>`], ['In her body', a.body]];
@@ -59,8 +59,20 @@ function avHTML(a) {
     <div class="row"><button class="pri" data-arc="${a.n}">Offer to each devī</button></div>
     <h3>${ds.length === 1 ? 'Who dwells here' : ds.length + ' devīs'}</h3>${list}`;
 }
+// a tap on the Meru finds the devī seated nearest to it (seats from tools/place_devis.py)
+function pickAt(k, p) {
+  showAv(k);
+  let best = null, bd = Infinity;
+  for (const d of byAv(k + 1)) { const e = Math.hypot(d.pos[0] - p.x, d.pos[1] - p.y, d.pos[2] - p.z); if (e < bd) { bd = e; best = d; } }
+  if (best) spot(best);
+}
+let marked = null;
+function spot(d) {
+  marked = d; meru?.mark(d.pos, `${byAv(d.av, d.grp).indexOf(d) + 1} · ${d.name}`, d.i);
+  $$('#avInfo .dv').forEach((b) => b.classList.toggle('on', +b.dataset.dv === d.i));
+}
 function showAv(k) {
-  cur = k; meru?.select(k);
+  cur = k; marked = null; meru?.select(k);
   const a = AV[k];
   $('#jt').innerHTML = k === 9 ? 'The three circles' : `<small>${a.n} / 9</small>${a.name}`;
   $('#avInfo').innerHTML = k === 9 ? `<p class="kick">Between āvaraṇas 1 and 2</p><h2>${CIRCLES.name}</h2><p class="en">${CIRCLES.en}</p><p>${CIRCLES.text}</p>` : avHTML(a);
@@ -75,6 +87,7 @@ function sheet(html) { $('#sheetBody').innerHTML = html; $('#sheet').hidden = fa
 function closeSheet() { $('#sheet').hidden = true; document.body.classList.remove('lock'); }
 function openDevi(i) {
   const d = DEVIS[i], a = AV[d.av - 1];
+  if (meru && marked !== d && cur === d.av - 1 && !$('#v-meru').hidden) spot(d);
   const f = [['Colour', d.color], ['Seat', d.seat], ['Canopy', d.cover], ['Heads', d.heads], ['Arms', d.hands]].filter((x) => x[1]);
   const hold = d.attrs.map(([h, it]) => `<li><span>${esc(h.replace('RH', 'Right').replace('LH', 'Left'))}</span>${esc(it)}</li>`).join('');
   sheet(`<p class="kick">Āvaraṇa ${d.av} · ${a.name}${d.grp ? ' · ' + GRP[d.grp] : ''}</p><h2>${esc(d.name)}</h2>
@@ -82,7 +95,7 @@ function openDevi(i) {
     ${f.length ? `<dl class="facts">${f.map(([k, v]) => `<dt>${k}</dt><dd>${k === 'Colour' ? `<i class="sw" style="background:${swatch(v)}"></i>` : ''}${esc(v)}</dd>`).join('')}</dl>` : ''}
     ${hold ? `<h3>She holds</h3><ul class="hold">${hold}</ul>` : ''}
     <h3>Mantra</h3><p class="mantra">${esc(d.mantra)}</p>
-    <div class="row"><button data-copy="${esc(d.mantra)}">Copy</button><button data-chant="${esc(d.mantra)}">Chant this</button><button data-goto="${d.av - 1}">Show on the Meru</button></div>
+    <div class="row"><button data-copy="${esc(d.mantra)}">Copy</button><button data-chant="${esc(d.mantra)}">Chant this</button><button data-spot="${d.i}">Show on the Meru</button></div>
     ${d.note ? `<p class="note">${esc(d.note)}</p>` : ''}
     <p class="src">As enshrined in the Śrī Meru at Devipuram — <i>Khaḍgamālā Devīs of Devipuram</i>, p. ${d.page}.</p>`);
 }
@@ -286,6 +299,7 @@ document.addEventListener('click', (e) => {
   if ('close' in ds) closeSheet();
   else if (ds.dv) openDevi(+ds.dv);
   else if ('begin' in ds) showAv(0);
+  else if (ds.spot) { const d = DEVIS[+ds.spot]; closeSheet(); rclose(false); location.hash = 'meru'; showAv(d.av - 1); initMeru().then(() => spot(d)); }
   else if (ds.goto) { closeSheet(); rclose(false); location.hash = 'meru'; showAv(+ds.goto); }
   else if (ds.arc) reader(arcItems(+ds.arc), () => toast(`Āvaraṇa ${ds.arc} offered`));
   else if (ds.chant) {

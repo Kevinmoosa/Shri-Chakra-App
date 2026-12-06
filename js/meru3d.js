@@ -1,5 +1,5 @@
 // Interactive 3D Śrī Meru: loads assets/meru.bin (see tools/convert_stl.py), one mesh per region.
-// Regions 0–8 = āvaraṇa 1–9, region 9 = the three circles.
+// Regions 0–8 = āvaraṇa 1–9, region 9 = the three circles. A devī's seat is marked with mark(pos, label, dv).
 import * as THREE from 'three';   // three@0.170.0 via the import map in index.html
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -74,15 +74,32 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
   });
 
   let sel = null, fly = null;
+  const flyTo = (t, az, el, d) => {
+    const e = el * Math.PI / 180;
+    fly = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt: t,
+      tp: t.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d * (camera.aspect < 1 ? 1.25 : 1))) };
+    controls.autoRotate = false;
+  };
+  const azNow = () => Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
   function select(k, move = true) {
-    sel = k;
+    sel = k; mark(null);
     meshes.forEach((m, i) => { const on = k == null || i === k; m.material.color.copy(k == null ? GOLD : on ? HOT : DIM); m.material.envMapIntensity = k == null ? 1 : on ? 1.25 : .3; m.material.emissiveIntensity = 0; });
     if (k == null || !move) return;
-    const [ty, d0, el] = VIEW[k], d = d0 * (camera.aspect < 1 ? 1.25 : 1), az = Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z);
-    const t = new THREE.Vector3(0, ty, 0), e = el * Math.PI / 180;
-    fly = { t0: performance.now(), ft: controls.target.clone(), fp: camera.position.clone(), tt: t,
-      tp: t.clone().add(new THREE.Vector3(Math.sin(az) * Math.cos(e), Math.sin(e), Math.cos(az) * Math.cos(e)).multiplyScalar(d)) };
-    controls.autoRotate = false;
+    const [ty, d, el] = VIEW[k];
+    flyTo(new THREE.Vector3(0, ty, 0), azNow(), el, d);
+  }
+
+  // a devī's seat: a glowing pin, and a name tag (a button carrying data-dv) that follows it
+  const pin = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff5a36, depthTest: false, transparent: true }));
+  pin.renderOrder = 1; pin.visible = false; scene.add(pin);
+  const tag = Object.assign(document.createElement('button'), { className: 'tag', hidden: true }), v = new THREE.Vector3();
+  host.append(tag);
+  function mark(p, label, dv) {
+    pin.visible = !!p; tag.hidden = !p;
+    if (!p) return;
+    pin.position.set(p[0], p[1] + .016, p[2]); tag.textContent = label; tag.dataset.dv = dv;
+    const r = Math.hypot(p[0], p[2]);   // look at her from outside, closer and steeper toward the centre
+    flyTo(pin.position.clone(), r > .02 ? Math.atan2(p[0], p[2]) : azNow(), 70 - 20 * Math.min(1, r), Math.min(1.8, .42 + 1.2 * r));
   }
 
   // tap (not drag) picks a region
@@ -94,12 +111,14 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
     ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(ndc, camera);
     const hit = ray.intersectObjects(meshes, false)[0];
-    if (hit) onPick?.(hit.object.userData.region);
+    if (hit) onPick?.(hit.object.userData.region, hit.point);
   });
 
+  let W = 1, H = 1;
   const resize = () => {
     const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
+    W = w; H = h;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w < h ? 44 : 32; camera.updateProjectionMatrix();
   };
@@ -114,7 +133,13 @@ export async function createMeru(host, { onPick, onProgress } = {}) {
       if (p === 1) fly = null;
     }
     if (sel != null) meshes[sel].material.emissiveIntensity = .26 + .16 * Math.sin(now / 320);
-    controls.update(); renderer.render(scene, camera);
+    controls.update();
+    if (pin.visible) {
+      pin.scale.setScalar(camera.position.distanceTo(pin.position) * .013 * (1 + .2 * Math.sin(now / 250)));
+      v.copy(pin.position).project(camera);
+      tag.style.transform = `translate(${(v.x + 1) * W / 2}px,${(1 - v.y) * H / 2}px) translate(-50%,calc(-100% - 14px))`;
+    }
+    renderer.render(scene, camera);
   });
-  return { select, resize };
+  return { select, resize, mark };
 }

@@ -35,12 +35,14 @@ To put it on a phone, host the folder on any static host (for example GitHub Pag
 | `assets/meru.bin` | The compact mesh, tagged by āvaraṇa |
 | `tools/convert_stl.py` | STL → `meru.bin` plus app icons (numpy; matplotlib for icons) |
 | `tools/parse_devis.py` | Book PDF → `devis.json` (needs poppler's `pdftotext`) |
+| `tools/place_devis.py` | Seats each devī on the model (adds `pos` to `devis.json`) from the book's placement diagrams |
 
 ```sh
 python3 tools/convert_stl.py Sri_Chakra_Meru_Optimal_200mm.stl assets/meru.bin icons
 python3 tools/parse_devis.py "Khadgamala Devis of Devipuram.pdf" data/devis.json
+python3 tools/place_devis.py Sri_Chakra_Meru_Optimal_200mm.stl data/devis.json   # after parse_devis
 ```
 
 The converter assigns each triangle to an āvaraṇa from the Meru's measured tier heights (bhūpura and circles below 7.3 mm,
 lotus ring up to 24.5 mm, triangle tiers topping out at 32, 38.5, 45, 51.5 and 58 mm, bindu to 68 mm). It splits the 16- and
-8-petal rings along their zig-zag border.
+8-petal rings along their zig-zag border. Seats follow the book's diagrams (East at the bottom, numbered anticlockwise from East): the recessed centre of each small triangle, the middle of each petal, the three lines of the bhūpura, the trikona's corners and the bindu's tip.
