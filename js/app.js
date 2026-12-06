@@ -246,8 +246,8 @@ function khItems({ learn = S.learn, full = S.full, only = null } = {}) {
     o++; if (take && learn && s.sa) out.push({ h, st, at, o, big: s.sa, sub: s.t, more: `${s.av ? '' : s.climb ? '<p class="kick">From the stotra · the cakreśvarīs of the book’s tables</p>' : '<p class="kick">From the traditional stotra · not in the book</p>'}<p>${s.d}</p>` });
     let j = 0;
     s.items.forEach((it, ii) => {
-      const d = typeof it === 'string' ? ds[j++] : null; o++;
-      if (take) out.push({ h, st: s.climb ? ii + 1 : st, at: s.climb ? Math.min(ii + 1, 9) : at, o, key: `${si}.${ii}`, dv: d?.i, big: typeof it === 'string' ? it : it[0],
+      const d = typeof it === 'string' ? ds[j++] : null, tr = !d && s.av && !s.drawn; o++;   // tr: not in the book
+      if (take && (!tr || full)) out.push({ h, st: s.climb ? ii + 1 : st, at: s.climb ? Math.min(ii + 1, 9) : at, o, key: `${si}.${ii}`, dv: d?.i, big: typeof it === 'string' ? it : it[0],
         sub: d ? `${d.name} — ${d.quote || 'Brahmavidyā · Lalitā Mahātripurasundarī · Parā Bhaṭṭārikāmbā'}` : it[1] });
     });
     o++; if (take && s.close) out.push({ h, st, at, o, key: `${si}.c`, big: s.close, sub: a ? `To ${a.cak}, mistress of the ${a.name} Cakra, and its ${a.yog} yoginīs [${a.yogEn.toLowerCase()}]` : '' });
@@ -295,7 +295,7 @@ function renderGo() {
 function renderKh() {
   renderGo();
   $('#khAscent').innerHTML = AV.map((a) => {
-    const keys = KH.flatMap((s, si) => s.av === a.n ? s.items.map((_, ii) => `${si}.${ii}`).concat(s.close ? [`${si}.c`] : []) : []);
+    const keys = khItems({ learn: false, only: a.n }).map((x) => x.key).filter(Boolean);
     const m = keys.filter((k) => MET.has(k)).length, n = byAv(a.n).length, all = m === keys.length;
     return `<li class="st${all ? ' done' : ''}"><button class="strow" data-st="${a.n}"><span class="sthumb">${bodyHTML(a.n)}</span><span><b>${a.n} · ${a.body}</b><small>${nmi(a.name + ' cakra')} · ${a.desc} [${a.descEn}] · ${n} ${n === 1 ? 'devī' : 'devīs'}</small></span></button>`
       + `<button class="sm" data-lesson="${a.n}" aria-label="Learn āvaraṇa ${a.n}">${all ? 'Learned ✓' : m ? `Learn · ${m}/${keys.length}` : 'Learn'}</button></li>`;
@@ -305,7 +305,7 @@ function renderKh() {
       const ds = s.av ? byAv(s.av, s.grp) : []; let j = 0;
       return `<section class="khs"><h4>${s.t}${s.av ? '' : s.climb ? ' <span class="tag2">the cakreśvarīs of the book’s tables</span>' : ' <span class="tag2">traditional · not in the book</span>'}</h4><p class="chips">${s.items.map((it, ii) => {
         const d = typeof it === 'string' ? ds[j++] : null;
-        return `<button class="chip nm" ${d ? `data-dv="${d.i}"` : `data-kh="${si}.${ii}"`}>${nm(typeof it === 'string' ? it : it[0])}</button>`;
+        return `<button class="chip nm${!d && s.av && !s.drawn ? ' trad' : ''}" ${d ? `data-dv="${d.i}"` : `data-kh="${si}.${ii}"`}>${nm(typeof it === 'string' ? it : it[0])}</button>`;
       }).join('')}</p>${s.close ? `<p class="close nm">${nm(s.close)}</p>` : ''}</section>`;
     }).join('');
 }

@@ -85,7 +85,7 @@ ul.hold{list-style:none;padding:0;margin:0;display:grid;gap:4px}ul.hold li{displ
 .khs{border-top:1px solid var(--line);padding:6px 0 10px}
 .khs h3{font-size:19px;margin-top:.9em}.link{border:0;background:none;padding:0;min-height:0;color:var(--gold);font:inherit;text-decoration:underline;text-underline-offset:4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-family:"Noto Serif Display",Georgia,serif;font-size:17px;padding:5px 15px;border-radius:18px;text-align:left}
-.chip[data-dv]{border-color:#7a4a2a}.close{color:var(--gold);font-style:italic;margin-top:10px}
+.chip[data-dv]{border-color:#7a4a2a}.chip.trad{border-style:dashed;opacity:.75}.close{color:var(--gold);font-style:italic;margin-top:10px}
 .opening{margin:12px 0 18px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 16px}.opening summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--gold)}
 .verse{white-space:pre-line;font-family:"Noto Serif Display",Georgia,serif;font-size:18px;line-height:1.5}
 /* the ascent: the Devī's body with the nine āvaraṇas marked */
@@ -192,7 +192,7 @@ blockquote{margin:0 0 14px;padding:14px 16px;border-left:2px solid var(--gold);b
         <div class="seg" id="khMode" role="group" aria-label="How to go through it"><button data-learn="0">Recite</button><button data-learn="1">Learn slowly</button></div>
         <p id="khModeTxt" class="muted"></p>
         <div class="seg" id="khScript" role="group" aria-label="Script"><button data-script="deva" class="dev" lang="sa">देवनागरी</button><button data-script="both">Both</button><button data-script="iast">IAST</button></div>
-        <label class="tog2"><input type="checkbox" id="khFull"> <span>Full stotra: add the traditional opening and closing names, which the book does not cover</span></label>
+        <label class="tog2"><input type="checkbox" id="khFull"> <span>Full stotra: add the names the book does not cover — the traditional opening and closing, garimāsiddhe and mahāśrīsundari</span></label>
         <p id="khCount" class="muted"></p>
       </div>
       <blockquote><p>How should you practice Khaḍgamālā? As you are reciting each name, a portion of Śrīcakra should spring up in your mind’s eye.</p><cite>Guruji · Introduction to the Khaḍgamālā</cite></blockquote>
