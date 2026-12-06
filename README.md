@@ -14,6 +14,9 @@ mūrti) with her seat on that part of the body; a real 3D Śrī Meru can follow 
 
 The āvaraṇa tables, the Devī's body, devī iconography, placements and mantras follow *Khaḍgamālā Devīs of Devipuram* (Tripura Tallikā, 2026), which documents
 the Śrī Meru Nilayam at Devipuram built under Guruji, Śrī Amṛtānanda Nātha Sarasvatī.
+Guruji's instruction on how to practise (each name's portion of the Śrīcakra springing up, with all five senses) is from the book's introduction;
+one sentence, on training before the sculptures at Devipuram, is from his post at devipuram.org/khadgamala. In the reader, each name's
+placement diagram springs up in the corner as she is reached.
 
 ## Run it
 

@@ -187,7 +187,10 @@ function rdraw() {
   if (mode === 'body' && R.bst !== bk + bl) { R.bst = bk + bl; $('#rbmap').innerHTML = bodyHTML(bk, bl); }
   const mk = mode === 'form' || mode === 'meru' ? d?.form ? 'd' + d.i : st && st < 10 ? 's' + st : '' : '';   // corner: her seat, as the book marks it
   $('#rmini').hidden = !mk;
-  if (mk && R.mst !== mk) { R.mst = mk; $('#rmini').innerHTML = d?.form ? diagHTML(d) : bodyHTML(st); }
+  if (mk && R.mst !== mk) {   // Guruji: as each name is recited, a portion of Śrīcakra should spring up
+    R.mst = mk; const m = $('#rmini'); m.innerHTML = d?.form ? diagHTML(d) : bodyHTML(st);
+    m.classList.remove('spring'); void m.offsetWidth; m.classList.add('spring');
+  }
   if (st && st < 10 && st !== R.lst) {   // a new part of her body
     const b = $('#rstn'); b.textContent = `Āvaraṇa ${st} · the Devī’s ${AV[st - 1].body.toLowerCase()}`; b.classList.add('on');
     clearTimeout(R.bt); R.bt = setTimeout(() => b.classList.remove('on'), 2400);
