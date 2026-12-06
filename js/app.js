@@ -41,7 +41,10 @@ const verse = (t, c = 'verse') => (S.script !== 'iast' ? `<p class="${c} dev" la
 /* ---------- as the book shows her: her form, the Devī's body, her place ---------- */
 // Tiles come from one sprite per group (tools/extract_forms.py); percentages keep them right at any size.
 const tile = (f, [x, y], w, h) => `background-image:url(${f.src});background-size:${f.w / w * 100}% ${f.h / h * 100}%;background-position:${f.w > w ? x / (f.w - w) * 100 : 0}% ${f.h > h ? y / (f.h - h) * 100 : 0}%`;
-const formHTML = (d) => `<i class="fd" style="${tile(d.form, d.form.d, 480, 640)}"></i><i class="fp" style="${tile(d.form, d.form.p, 240, 240)}"></i>`;
+// her form: the book's drawing, the book's close-up of her mūrti in the circle and, where the blog has one, the whole mūrti
+// (tools/blog_murtis.py), shown when the form is tapped; murti() fetches that photograph only once it is asked for.
+const formHTML = (d) => `<i class="fd" style="${tile(d.form, d.form.d, 480, 640)}"></i>${d.murti ? `<i class="fm" data-src="${d.murti}"></i>` : ''}<i class="fp" style="${tile(d.form, d.form.p, 240, 240)}"></i>`;
+const murti = (el) => el.querySelectorAll('.fm[data-src]').forEach((m) => { m.style.backgroundImage = `url("${m.dataset.src}")`; delete m.dataset.src; });
 
 // The Devī's body, part by part, as the book draws it (tools/extract_forms.py): tiles 1–9 of body.webp are the nine
 // āvaraṇas, from her feet in the bhūpura to Śrī Śrī Mahābhaṭṭārikā at the sahasrāra; tile 10 is the bindu's own
@@ -148,7 +151,7 @@ function openDevi(i) {
     ${d.form ? `<div class="sform" data-ph title="Tap to see her mūrti"><div class="fbox">${formHTML(d)}</div></div>` : ''}
     <h2 class="nm">${nm(d.name)}</h2>${pageHTML(d)}
     <div class="row"><button data-copy="${esc(d.mantra)}">Copy mantra</button><button data-chant="${esc(d.mantra)}">Chant this</button><button data-spot="${d.i}">Show on the Meru</button></div>
-    <p class="src"><i>Khaḍgamālā Devīs of Devipuram</i>, p. ${d.page} — drawing by Dewa Parta; photograph of her mūrti at Devipuram.</p>`);
+    <p class="src"><i>Khaḍgamālā Devīs of Devipuram</i>, p. ${d.page} — drawing by Dewa Parta; photograph of her mūrti at Devipuram.${d.murti ? ` Tap her form for the whole mūrti, photographed before it was repainted: from the <a href="${GURU.page}" target="_blank" rel="noopener">Amritananda Natha Saraswati blog</a>.` : ''}</p>`);
 }
 function openStation(k) {
   const a = AV[k - 1], n = byAv(k).length;
@@ -188,7 +191,7 @@ function rdraw() {
   $('#rmore').innerHTML = it.beyond ? BEYOND : R.learn ? it.more || (d ? pageHTML(d) : '') : '';
   // what you see: her form; the Devī's body with this āvaraṇa lit; the Meru following; or, at the end, only the point
   $('#rform').hidden = mode !== 'form'; $('#rbmap').hidden = mode !== 'body'; $('#rbeyond').hidden = mode !== 'beyond';
-  if (mode === 'form' && R.fd !== d) { R.fd = d; $('#rform .fbox').innerHTML = formHTML(d); }
+  if (mode === 'form' && R.fd !== d) { R.fd = d; $('#rform .fbox').innerHTML = formHTML(d); if ($('#rform').classList.contains('ph')) murti($('#rform')); }
   const bk = st && st < 10 ? st : it.at || 9, bl = st && st < 10 ? `Devī’s ${AV[st - 1].body}` : '';   // traditional names: where they are worshipped
   if (mode === 'body' && R.bst !== bk + bl) { R.bst = bk + bl; $('#rbmap').innerHTML = bodyHTML(bk, bl); }
   const mk = mode === 'form' || mode === 'meru' ? d?.form ? 'd' + d.i : st && st < 10 ? 's' + st : '' : '';   // corner: her seat, as the book marks it
@@ -454,7 +457,7 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('button,[data-close],[data-ph]'); if (!t) return;
   const ds = t.dataset;
   if ('close' in ds) closeSheet();
-  else if ('ph' in ds) t.classList.toggle('ph');   // her mūrti photograph, large or small
+  else if ('ph' in ds) { t.classList.toggle('ph'); murti(t); }   // her mūrti photograph, large or small
   else if (ds.dv) openDevi(+ds.dv);
   else if (ds.st) openStation(+ds.st);
   else if (ds.recite != null) startKh(+ds.recite);

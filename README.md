@@ -22,6 +22,9 @@ word for word in `GURU` (js/content.js): Guruji's meaning of each āvaraṇa, sh
 aṣṭa mātṛkās on their pages; and the second dhyāna verse. Guruji there puts the siddhis in the bhūpura's first wall, the mātṛkās
 in the second and the mudrās in the third, as the three levels of this Meru seat them, and his directions for the mātṛkās
 agree with the book's diagram.
+`tools/blog_murtis.py` takes the same blog page's photograph of each devī's mūrti: the same sculptures as the book's, but whole
+(the book's are close-ups) and larger (720×960). Aligned by name in the stotra's order and checked by eye, 97 of the 98 are
+the same mūrti (not Mahābhaṭṭārikā); they are in `assets/murti/` and show when her form is tapped.
 
 ## Run it
 
